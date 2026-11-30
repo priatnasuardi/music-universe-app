@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/d7qH58.jpeg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Universe">
+<title>Music Universe — live 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#05060A;color:#fff;font-family:Geist,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;cursor:grab}
+canvas.drag{cursor:grabbing}
+.mono{font-family:"Geist Mono",monospace;letter-spacing:.06em;font-size:10px;color:#ffffff80}
+header{position:fixed;top:calc(18px + env(safe-area-inset-top));left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+header h1{font-size:24px;font-weight:700;letter-spacing:-.6px}
+.pill{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:#ffffff0f;border:1px solid #ffffff1f;color:#fff;pointer-events:auto}
+.dot{width:6px;height:6px;border-radius:50%;background:#FF6A3D;box-shadow:0 0 8px #FF6A3D}
+#chips{position:fixed;top:calc(82px + env(safe-area-inset-top));left:0;right:0;display:flex;gap:8px;padding:0 20px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid #ffffff26;background:#ffffff08;color:#ffffffb3;border-radius:999px;padding:7px 12px;font:500 11px "Geist Mono";letter-spacing:.05em;cursor:pointer;white-space:nowrap}
+.chip b{font-weight:500;color:#ffffff59;margin-left:6px}
+.chip.on{background:#fff;color:#05060A;border-color:#fff}
+.chip.on b{color:#05060A99}
+#back{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));display:none;align-items:center;gap:8px;height:44px;background:#11131acc;backdrop-filter:blur(20px);border:1px solid #ffffff33;color:#fff;border-radius:999px;padding:0 16px;font:500 11px "Geist Mono";letter-spacing:.05em;cursor:pointer;box-shadow:0 8px 24px #0008}
+#back:active{transform:scale(.96)}
+#hint{position:fixed;bottom:calc(112px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;pointer-events:none}
+#legend{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:16px;pointer-events:none}
+body.deep #hint{bottom:calc(144px + env(safe-area-inset-bottom))}
+body.deep #legend{justify-content:flex-start;left:20px;bottom:calc(104px + env(safe-area-inset-bottom))}
+#legend span{display:flex;gap:6px;align-items:center}
+.sw{width:8px;height:8px;border-radius:50%;border:1.2px solid #fff}
+#player{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;padding:10px 10px 10px 12px;border-radius:20px;background:#11131acc;border:1px solid #ffffff1a;backdrop-filter:blur(20px)}
+#player img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+#player .t{flex:1;min-width:0}
+#player .t b{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#psub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pp{width:42px;height:42px;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;cursor:pointer}
+#pp svg{width:18px;height:18px}
+#own{border:1px solid #ffffff4d;background:none;color:#fff;border-radius:999px;padding:9px 12px;font:600 12px Geist;cursor:pointer;display:none}
+#toast{position:fixed;top:170px;left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:#11131aee;border:1px solid #ffffff26;font:500 12px Geist;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+#app{color:#fff;text-decoration:none;pointer-events:auto}
+</style></head><body>
+<canvas id="c"></canvas>
+<header><div><div class="mono" id="kicker">YOUR UNIVERSE</div><h1 id="h1">Explore</h1></div><a class="pill mono" id="app" href="index.html" title="Back to the app"><span class="dot"></span><span id="quota">6H 18M LEFT</span></a></header>
+<div id="chips"></div>
+<button id="back">← BACK</button>
+<div id="hint" class="mono"></div>
+<div id="legend" class="mono"><span><i class="sw" style="background:#fff"></i>OWNED</span><span><i class="sw"></i>STREAMS</span><span><i class="sw" style="border-style:dashed"></i>BUY</span></div>
+<div id="player"><img id="pimg" alt=""><div class="t"><b id="pname">Undertow</b><span class="mono" id="psub" style="color:#FF6A3D">STREAMING · USES TIME</span></div><button id="own">OWN $1.29</button><button id="pp" aria-label="Play / pause"><svg viewBox="0 0 24 24" fill="#05060A" id="ppi"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></div>
+<div id="toast"></div>
+<script src="js/catalog.js"></script>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,DPR;
+function rs(){DPR=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}rs();addEventListener('resize',rs);
+const OR='#FF6A3D',$=id=>document.getElementById(id);
+
+/* Album artwork exported from Music Universe.pen (index = generated-N.png in the design). */
+const ART_FILES=['eLH1L.jpeg','KMwz0.jpeg','d7qH58.jpeg','Lcviu.jpeg','SdI2o.jpeg','iafAj.jpeg'];
+const IMG=i=>'images/'+ART_FILES[i];
+
+/* ---------- DATA ----------
+   Genre galaxies orbit the SUN (album of the month) at the centre.
+   R = orbit radius, ph = start angle, w = orbit speed (rad/s), inc = orbit tilt.
+   An album may list a 2nd genre (g2) -> drawn as a dashed bridge line. */
+const GENRES=[
+ {n:'Ambient',     R:430, ph:0.2, w:.020, inc:.10},
+ {n:'Indie Folk',  R:620, ph:1.6, w:.014, inc:-.14},
+ {n:'Electronic',  R:520, ph:2.9, w:.017, inc:.18},
+ {n:'Jazz',        R:720, ph:4.1, w:.011, inc:-.08},
+ {n:'Post-Rock',   R:580, ph:5.2, w:.015, inc:.12}];
+GENRES.forEach(G=>G.c=[0,0,0]);
+const ALB=[
+ {n:'Low Tide Hours',a:'Mira Calloway',g:0,img:IMG(0),r:50},
+ {n:'Saltwater Blue',a:'Mira Calloway',g:0,img:IMG(1),r:38},
+ {n:'Quiet Rooms',a:'Halden',g:0,img:IMG(4),r:32},
+ {n:'Undercurrent',a:'Oslo Rooms',g:0,g2:2,img:IMG(5),r:32},
+ {n:'Glass Coast',a:'Mira Calloway',g:1,g2:0,img:IMG(3),r:42},
+ {n:'Field Notes',a:'June Archer',g:1,img:IMG(4),r:38},
+ {n:'Harbour Songs',a:'June Archer',g:1,img:IMG(1),r:32},
+ {n:'Night Ferry',a:'Oslo Rooms',g:2,img:IMG(5),r:44},
+ {n:'Neon Shoals',a:'Vektor',g:2,img:IMG(2),r:36},
+ {n:'Static Bloom',a:'Vektor',g:2,img:IMG(3),r:32},
+ {n:'Blue Hour Trio',a:'Ines Moreau',g:3,img:IMG(4),r:40},
+ {n:'Smoke Rings',a:'Ines Moreau',g:3,img:IMG(1),r:34},
+ {n:'Long Horizon',a:'Tremor Lines',g:4,g2:0,img:IMG(0),r:42},
+ {n:'Northern Wires',a:'Tremor Lines',g:4,img:IMG(3),r:36},
+ {n:'Glacier Static',a:'Halden',g:4,img:IMG(5),r:32},
+ {n:'Paper Sun',a:'Halden',g:-1,sun:true,img:IMG(2),r:92}];   // ☀ album of the month (keep last)
+const SUN=ALB.length-1;ALB[SUN].p=[0,0,0];
+const BRIDGES=[[0,1],[0,2],[0,4],[1,3],[2,4]];  // related genres (faint long lines)
+
+/* layout: each genre's albums sit on a ring around their (moving) galaxy core */
+GENRES.forEach((g,gi)=>{const m=ALB.filter(a=>a.g===gi);g.albums=m.map(a=>ALB.indexOf(a));
+ m.forEach((a,k)=>{const n=m.length,th=k/n*Math.PI*2+gi*.7,R=n<3?120:150+(k%2)*20;
+  a.o=[R*Math.cos(th),((k%3)-1)*34,R*Math.sin(th)*.75]})});
+function updateOrbits(t){GENRES.forEach(G=>{const a=G.ph+t*G.w;G.c=[Math.cos(a)*G.R,Math.sin(a)*G.R*Math.sin(G.inc),Math.sin(a)*G.R*Math.cos(G.inc)]});
+ ALB.forEach(a=>{if(!a.sun){const c=GENRES[a.g].c;a.p=[c[0]+a.o[0],c[1]+a.o[1],c[2]+a.o[2]]}})}
+updateOrbits(0);
+ALB.forEach((al,i)=>{al.img_=new Image();al.img_.src=al.img;const src=MU_CATALOG.albums[i].tracks;
+ al.tr=src.map((t,k)=>({n:t.name,k:t.kind,dur:t.dur,src:t.src,ph:k/src.length*Math.PI*2}));al.tilt=.35+i*.17;al.spin=.12+(i%3)*.05});
+
+let now={al:0,t:1};
+const stars=[];for(let i=0;i<320;i++){const u=Math.random()*2-1,t=Math.random()*Math.PI*2,r=1400+Math.random()*800;stars.push([Math.sqrt(1-u*u)*Math.cos(t)*r,u*r,Math.sqrt(1-u*u)*Math.sin(t)*r,Math.random()])}
+const DIST_ALL=1950,DIST_GENRE=820,DIST_ALBUM=560,ORBIT_SPEED=3;
+let yaw=.3,pitch=-.68,vy=.0015,vp=0,dist=DIST_ALL,tdist=DIST_ALL,focus=[0,0,0],tfocus=[0,0,0],time=0,playing=true,quota=6*3600+18*60,spinOff=0,tpitch=null;
+let fGenre=-1,focused=-1;  // level: 0 universe, 1 genre, 2 album
+const level=()=>focused>=0?2:fGenre>=0?1:0;
+const HOME=[0,0,0];
+
+function rot(p){let[x,y,z]=[p[0]-focus[0],p[1]-focus[1],p[2]-focus[2]];const cy=Math.cos(yaw),sy=Math.sin(yaw);[x,z]=[x*cy-z*sy,x*sy+z*cy];const cp=Math.cos(pitch),sp=Math.sin(pitch);[y,z]=[y*cp-z*sp,y*sp+z*cp];return[x,y,z]}
+function proj(p){const[x,y,z]=rot(p);const zz=z+dist;if(zz<40)return null;const f=560/zz;return{x:W/2+x*f,y:H*.5+y*f,s:f,z:zz}}
+function trackPos(al,ai,t,ti){const tr=al.tr[ti];
+ if(focused===ai){const a=tr.ph+t*.08+spinOff;const R=(al.sun?al.r*1.55:al.r*2.1)+(ti%2)*16;const X=Math.cos(a)*R,Y=Math.sin(a)*R*.42,Z=Math.sin(a)*R*.9;const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);const y=Y*cp+Z*sp,z1=-Y*sp+Z*cp;const x=X*cy+z1*sy,z=-X*sy+z1*cy;return[al.p[0]+x,al.p[1]+y,al.p[2]+z]}
+ const a=tr.ph+t*al.spin;const R=al.r*1.8+(ti%3)*8;let x=Math.cos(a)*R,y=0,z=Math.sin(a)*R;const c=Math.cos(al.tilt),s=Math.sin(al.tilt);[y,z]=[y*c-z*s,y*s+z*c];return[al.p[0]+x,al.p[1]+y,al.p[2]+z]}
+function line(p,q,a,dash){ctx.strokeStyle=`rgba(255,255,255,${a})`;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.setLineDash([])}
+const inGenre=(ai,gi)=>ALB[ai].g===gi||ALB[ai].g2===gi;
+
+let hits=[];
+function draw(){time+=1/60;updateOrbits(time*ORBIT_SPEED);ctx.clearRect(0,0,W,H);const L=level();
+ const g=ctx.createRadialGradient(W/2,H*.5,0,W/2,H*.5,Math.max(W,H)*.8);g.addColorStop(0,'#12141C');g.addColorStop(.6,'#05060A');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(const s of stars){const p=proj(s);if(!p)continue;ctx.globalAlpha=(.15+s[3]*.5)*Math.min(1,p.s*5);ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,s[3]>.85?2:1,s[3]>.85?2:1)}ctx.globalAlpha=1;
+ hits=[];const items=[];ctx.lineWidth=1;
+ /* orbit paths of each galaxy around the sun + faint gravity lines */
+ const sunP=proj(ALB[SUN].p);
+ GENRES.forEach((G,gi)=>{const on=fGenre<0||fGenre===gi;ctx.strokeStyle=`rgba(255,255,255,${on?(L===0?.09:.06):.025})`;ctx.beginPath();let first=true;
+  for(let k=0;k<=96;k++){const a=k/96*Math.PI*2;const p=proj([Math.cos(a)*G.R,Math.sin(a)*G.R*Math.sin(G.inc),Math.sin(a)*G.R*Math.cos(G.inc)]);if(!p){first=true;continue}first?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);first=false}ctx.stroke()});
+ if(sunP)GENRES.forEach(G=>{const p=proj(G.c);if(p&&L===0)line(sunP,p,.06,[1,5])});
+ if(sunP)items.push({z:sunP.z,f:()=>drawSun(ALB[SUN],sunP)});
+ /* nebula glow per genre */
+ GENRES.forEach((G,gi)=>{const p=proj(G.c);if(!p)return;G.pp=p;const on=fGenre<0||fGenre===gi;const R=260*p.s;
+  const n=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,R);n.addColorStop(0,`rgba(255,255,255,${on?.07:.02})`);n.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=n;ctx.beginPath();ctx.arc(p.x,p.y,R,0,7);ctx.fill()});
+ /* bridges between related genres */
+ for(const[a,b]of BRIDGES){const p=GENRES[a].pp,q=GENRES[b].pp;if(!p||!q)continue;const on=fGenre<0||fGenre===a||fGenre===b;line(p,q,on?.1:.03,[2,6])}
+ /* genre constellations: core -> each member album, plus ring through members */
+ GENRES.forEach((G,gi)=>{const core=G.pp;if(!core)return;const on=fGenre<0||fGenre===gi;const a=focused>=0?(inGenre(focused,gi)?.14:.03):on?.26:.05;
+  const mem=ALB.map((x,i)=>i).filter(i=>inGenre(i,gi));
+  mem.forEach(i=>{const p=proj(ALB[i].p);if(p)line(core,p,ALB[i].g===gi?a:a*.6,ALB[i].g===gi?null:[4,4])});
+  const ring=G.albums.map(i=>proj(ALB[i].p));for(let k=0;k<ring.length&&ring.length>2;k++){const p=ring[k],q=ring[(k+1)%ring.length];if(p&&q)line(p,q,a*.6)}
+  ctx.fillStyle=`rgba(255,255,255,${on?.8:.25})`;ctx.beginPath();ctx.arc(core.x,core.y,Math.max(1.5,3*core.s),0,7);ctx.fill();
+  items.push({z:core.z-400,f:()=>drawGenreLabel(G,gi,core,on)})});
+ /* planets + tracks */
+ ALB.forEach((al,i)=>{
+  if(al.sun){const pc=proj(al.p);if(pc&&focused===SUN)al.tr.forEach((tr,ti)=>{const pp=proj(trackPos(al,i,time,ti));if(!pp)return;line(pc,pp,.18,[3,4]);items.push({z:pp.z,f:()=>drawTrack(al,i,tr,ti,pp)})});return}
+  const pc=proj(al.p);if(!pc)return;
+  const dim=(fGenre>=0&&!inGenre(i,fGenre))||(focused>=0&&focused!==i);
+  items.push({z:pc.z,f:()=>drawPlanet(al,pc,dim,i,L)});
+  const showT=(L===1&&ALB[i].g===fGenre)||focused===i||(L===0&&now.al===i);
+  if(!showT)return;
+  al.tr.forEach((tr,ti)=>{const pp=proj(trackPos(al,i,time,ti));if(!pp)return;
+   if(L>0){line(pc,pp,focused===i?.18:.08,[3,4])}
+   if(L===0&&!(now.t===ti))return;
+   items.push({z:pp.z,f:()=>drawTrack(al,i,tr,ti,pp)})})});
+ items.sort((a,b)=>b.z-a.z).forEach(it=>it.f());
+ requestAnimationFrame(draw)}
+const L0=()=>level()===0;
+function drawGenreLabel(G,gi,p,on){if(focused>=0)return;const big=L0();ctx.textAlign='center';
+ const y=p.y-(big?120:210)*p.s-6;ctx.globalAlpha=on?1:.35;
+ ctx.font=`600 ${big?12:11}px "Geist Mono"`;ctx.fillStyle='#fff';ctx.fillText(G.n.toUpperCase(),p.x,y);
+ ctx.font='500 9px "Geist Mono"';ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillText(`${ALB.filter((a,i)=>inGenre(i,gi)).length} ALBUMS`,p.x,y+13);ctx.globalAlpha=1;
+ if(big)hits.push({type:'genre',i:gi,x:p.x,y:y+2,r:44})}
+function drawSun(al,p){const dim=(fGenre>=0)||(focused>=0&&focused!==SUN);const r=al.r*p.s,pulse=1+Math.sin(time*1.6)*.04;
+ ctx.save();ctx.globalAlpha=dim?.35:1;
+ const c=ctx.createRadialGradient(p.x,p.y,r*.6,p.x,p.y,r*3.2*pulse);c.addColorStop(0,'rgba(255,170,90,.55)');c.addColorStop(.35,'rgba(255,106,61,.18)');c.addColorStop(1,'rgba(255,106,61,0)');
+ ctx.fillStyle=c;ctx.beginPath();ctx.arc(p.x,p.y,r*3.2*pulse,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(255,190,130,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,r*1.22*pulse,0,7);ctx.stroke();
+ ctx.shadowColor='rgba(255,150,80,.9)';ctx.shadowBlur=r*.9;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fillStyle='#FF8A4C';ctx.fill();ctx.shadowBlur=0;ctx.clip();
+ if(al.img_.complete&&al.img_.naturalWidth)ctx.drawImage(al.img_,p.x-r*1.5,p.y-r*1.5,r*3,r*3);
+ const w=ctx.createRadialGradient(p.x-r*.25,p.y-r*.3,0,p.x,p.y,r);w.addColorStop(0,'rgba(255,230,190,.35)');w.addColorStop(.55,'rgba(255,140,70,.15)');w.addColorStop(1,'rgba(150,40,10,.65)');ctx.fillStyle=w;ctx.fillRect(p.x-r,p.y-r,r*2,r*2);ctx.restore();
+ if(!dim&&focused<0){ctx.textAlign='center';ctx.font='600 9px "Geist Mono"';ctx.fillStyle=OR;ctx.fillText('☀ ALBUM OF THE MONTH',p.x,p.y-r-40);
+  ctx.font='700 15px Geist';ctx.fillStyle='#fff';ctx.fillText(al.n,p.x,p.y-r-22);ctx.font='500 9px "Geist Mono"';ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillText(al.a.toUpperCase(),p.x,p.y-r-9)}
+ if(!dim||focused===SUN)hits.push({type:'album',i:SUN,x:p.x,y:p.y,r:Math.max(24,r)})}
+function drawPlanet(al,p,dim,i,L){const r=Math.max(2,al.r*p.s);ctx.save();ctx.globalAlpha=dim?.18:Math.min(1,.4+p.s*1.6);
+ ctx.shadowColor=i===now.al?'rgba(255,106,61,.4)':'rgba(255,255,255,.18)';ctx.shadowBlur=r*.8;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fillStyle='#1A1C24';ctx.fill();ctx.shadowBlur=0;
+ ctx.clip();if(al.img_.complete&&al.img_.naturalWidth)ctx.drawImage(al.img_,p.x-r,p.y-r,r*2,r*2);
+ const sh=ctx.createRadialGradient(p.x-r*.3,p.y-r*.4,0,p.x,p.y,r*1.05);sh.addColorStop(0,'rgba(255,255,255,.22)');sh.addColorStop(.45,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,0,.75)');ctx.fillStyle=sh;ctx.fillRect(p.x-r,p.y-r,r*2,r*2);ctx.restore();
+ if(!dim&&L>0&&r>12){ctx.globalAlpha=Math.min(1,p.s*1.6);ctx.fillStyle='#fff';ctx.font='600 '+Math.max(10,Math.min(16,r*.3))+'px Geist';ctx.textAlign='center';ctx.fillText(al.n,p.x,p.y+r+15);
+  if(L===1){ctx.font='500 8px "Geist Mono"';ctx.fillStyle='rgba(255,255,255,.45)';ctx.fillText(al.a.toUpperCase(),p.x,p.y+r+27)}ctx.globalAlpha=1}
+ if(!dim)hits.push({type:'album',i,x:p.x,y:p.y,r:Math.max(16,r)})}
+function drawTrack(al,i,tr,ti,p){const isNow=now.al===i&&now.t===ti;const s=Math.max(2,(isNow?9:6)*p.s*1.4);ctx.save();ctx.globalAlpha=Math.min(1,.25+p.s*1.2);
+ if(isNow){ctx.shadowColor=OR;ctx.shadowBlur=16;ctx.fillStyle=OR;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(3,s),0,7);ctx.fill()}
+ else if(tr.k==='own'){ctx.shadowColor='#fff';ctx.shadowBlur=10;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,s*.8,0,7);ctx.fill()}
+ else{ctx.strokeStyle='#fff';ctx.lineWidth=1.4;if(tr.k==='buy'){ctx.setLineDash([2,2]);ctx.globalAlpha*=.7}ctx.beginPath();ctx.arc(p.x,p.y,s*.8,0,7);ctx.stroke()}
+ ctx.restore();
+ if(focused===i&&p.s>.75){ctx.fillStyle=isNow?OR:'rgba(255,255,255,.7)';ctx.font='500 9px "Geist Mono"';ctx.textAlign='center';ctx.fillText(tr.n.toUpperCase()+(tr.k==='buy'?'  $1.29':''),p.x,p.y+s+12)}
+ if(level()>0)hits.push({type:'track',i,ti,x:p.x,y:p.y,r:Math.max(14,s+6)})}
+
+/* ---------- navigation ---------- */
+function setUI(){const L=level();
+ $('kicker').textContent=L===0?'YOUR UNIVERSE':L===1?'GENRE GALAXY':focused===SUN?'☀ ALBUM OF THE MONTH · '+ALB[SUN].a.toUpperCase():GENRES[ALB[focused].g].n.toUpperCase()+' · '+ALB[focused].a.toUpperCase();
+ $('h1').textContent=L===0?'Explore':L===1?GENRES[fGenre].n:ALB[focused].n;
+ $('back').style.display=L?'flex':'none';document.body.classList.toggle('deep',!!L);
+ $('back').textContent=L===2&&fGenre>=0?'← '+GENRES[fGenre].n.toUpperCase():'← ALL GENRES';
+ $('hint').textContent=L===0?'DRAG TO ORBIT · TAP A GENRE · PINCH TO ZOOM':L===1?'':'DRAG TO SPIN THE ORBIT · TAP A TRACK';
+ document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',+c.dataset.g===fGenre))}
+function focusGenre(gi){fGenre=gi;focused=-1;tfocus=GENRES[gi].c.slice();tdist=DIST_GENRE;tpitch=-.85;vp=0;setUI()}
+function focusAlbum(i){if(ALB[i].sun)fGenre=-1;else if(fGenre<0||!inGenre(i,fGenre))fGenre=ALB[i].g;focused=i;tfocus=ALB[i].p.slice();tdist=ALB[i].sun?760:DIST_ALBUM;setUI()}
+function goHome(){fGenre=-1;focused=-1;tfocus=HOME.slice();tdist=DIST_ALL;tpitch=-.68;setUI()}
+$('back').onclick=()=>{if(focused>=0&&fGenre>=0)focusGenre(fGenre);else goHome()};
+const chips=$('chips');
+[{n:'All',g:-1},...GENRES.map((G,i)=>({n:G.n,g:i}))].forEach(c=>{const b=document.createElement('button');b.className='chip';b.dataset.g=c.g;
+ b.innerHTML=c.n+(c.g>=0?`<b>${ALB.filter((a,i)=>inGenre(i,c.g)).length}</b>`:'');b.onclick=()=>c.g<0?goHome():focusGenre(c.g);chips.appendChild(b)});
+
+/* ---------- input ---------- */
+let down=null,moved=0,pinch=null;
+cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};moved=0;cv.setPointerCapture(e.pointerId);cv.classList.add('drag')});
+cv.addEventListener('pointermove',e=>{if(!down||pinch)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;moved+=Math.abs(dx)+Math.abs(dy);down.x=e.clientX;down.y=e.clientY;
+ if(focused>=0){spinOff+=dx*.01;return}tpitch=null;yaw+=dx*.006;pitch=Math.max(-1.2,Math.min(1.2,pitch+dy*.005));vy=dx*.003;vp=dy*.002});
+cv.addEventListener('pointerup',e=>{cv.classList.remove('drag');if(moved<8)tap(e.clientX,e.clientY);down=null});
+cv.addEventListener('wheel',e=>{tdist=Math.max(260,Math.min(2600,tdist+e.deltaY*1.2));e.preventDefault()},{passive:false});
+cv.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)tdist=Math.max(260,Math.min(2600,tdist*(pinch/d)));pinch=d}},{passive:true});
+cv.addEventListener('touchend',()=>pinch=null);
+function tap(x,y){const h=[...hits].reverse().find(h=>Math.hypot(h.x-x,h.y-y)<h.r);if(!h)return;
+ if(h.type==='genre')return focusGenre(h.i);
+ if(h.type==='album'){if(level()===0&&!ALB[h.i].sun)return focusGenre(ALB[h.i].g);return focusAlbum(h.i)}
+ const tr=ALB[h.i].tr[h.ti];if(tr.k==='buy')toast('Not owned — buy for $1.29 to play');now={al:h.i,t:h.ti};setPlayer();if(focused!==h.i)focusAlbum(h.i)}
+
+/* ---------- player + quota ---------- */
+const audio=new Audio();audio.preload='auto';
+const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function syncAudio(){const tr=ALB[now.al].tr[now.t],src=new URL(tr.src,location.href).href;if(audio.src!==src)audio.src=src;
+ if(playing)audio.play().catch(()=>{playing=false;setPP()});else audio.pause()}
+audio.ontimeupdate=()=>{const ps=$('psub'),tr=ALB[now.al].tr[now.t];ps.textContent=ps.dataset.base+' · '+fmtT(audio.currentTime)+' / '+fmtT(audio.duration||tr.dur)};
+audio.onended=()=>{const al=ALB[now.al];for(let k=1;k<=al.tr.length;k++){const t=(now.t+k)%al.tr.length;if(al.tr[t].k!=='buy'){now={al:now.al,t};break}}setPlayer()};
+audio.onerror=()=>toast('Couldn’t load audio for '+ALB[now.al].tr[now.t].n);
+function setPlayer(){const al=ALB[now.al],tr=al.tr[now.t];$('pname').textContent=tr.n;$('pimg').src=al.img;const ps=$('psub');$('own').style.display=tr.k==='own'?'none':'block';
+ if(tr.k==='own'){ps.textContent='OWNED · FREE';ps.style.color='#ffffff80';playing=true}else if(tr.k==='buy'){ps.textContent='NOT OWNED · $1.29';ps.style.color='#ffffff80';playing=false}else{ps.textContent='STREAMING · USES TIME';ps.style.color=OR;playing=true}ps.dataset.base=ps.textContent;setPP();syncAudio()}
+function setPP(){$('ppi').innerHTML=playing?'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="M7 5l12 7-12 7z"/>'}
+$('pp').onclick=()=>{const tr=ALB[now.al].tr[now.t];if(tr.k==='buy'){toast('Buy this track to play it');return}playing=!playing;setPP();syncAudio()};
+$('own').onclick=()=>{location.href='owned.html'};
+$('player').onclick=e=>{
+ // composedPath() still works when #pp has already swapped out its icon (detached e.target)
+ const path=e.composedPath();if(path.includes($('own'))||path.includes($('pp')))return;
+ const al=ALB[now.al],tr=al.tr[now.t];
+ const params=new URLSearchParams({album:al.n,track:tr.n});
+ location.href='owned.html?'+params;
+};
+function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,1800)}
+setInterval(()=>{const tr=ALB[now.al].tr[now.t];if(!audio.paused&&tr.k==='stream'&&quota>0){quota-=1;const h=Math.floor(quota/3600),m=Math.floor(quota%3600/60);$('quota').textContent=`${h}H ${String(m).padStart(2,'0')}M LEFT`}},1000);
+
+(function anim(){if(focused>=0)tfocus=ALB[focused].p.slice();else if(fGenre>=0)tfocus=GENRES[fGenre].c.slice();
+ if(tpitch!==null&&!down){pitch+=(tpitch-pitch)*.06;if(Math.abs(tpitch-pitch)<.002)tpitch=null}
+ if(!down&&focused<0){yaw+=vy;pitch=Math.max(-1.2,Math.min(1.2,pitch+vp));vy+=(.0012-vy)*.02;vp*=.94}
+ dist+=(tdist-dist)*.07;for(let k=0;k<3;k++)focus[k]+=(tfocus[k]-focus[k])*.07;requestAnimationFrame(anim)})();
+setUI();setPlayer();draw();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+document.addEventListener('gesturestart',e=>e.preventDefault());
+</script></body></html>
