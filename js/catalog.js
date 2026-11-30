@@ -728,58 +728,754 @@ window.MU_CATALOG = {
    ]
   },
   {
-   "title": "Paper Sun",
+   "title": "Fog Index",
    "artist": "Halden",
-   "genre": "Album of the month",
+   "genre": "Ambient",
    "art": "images/d7qH58.jpeg",
    "tracks": [
     {
      "name": "Afterglow",
      "kind": "buy",
      "dur": 28,
-     "src": "audio/paper-sun/01-afterglow.mp3"
+     "src": "audio/fog-index/01-afterglow.mp3"
     },
     {
      "name": "Drift",
      "kind": "own",
      "dur": 33,
-     "src": "audio/paper-sun/02-drift.mp3"
+     "src": "audio/fog-index/02-drift.mp3"
     },
     {
      "name": "Coda",
      "kind": "stream",
      "dur": 38,
-     "src": "audio/paper-sun/03-coda.mp3"
+     "src": "audio/fog-index/03-coda.mp3"
     },
     {
      "name": "Salt Lines",
      "kind": "buy",
      "dur": 43,
-     "src": "audio/paper-sun/04-salt-lines.mp3"
+     "src": "audio/fog-index/04-salt-lines.mp3"
     },
     {
      "name": "Undertow",
      "kind": "stream",
      "dur": 48,
-     "src": "audio/paper-sun/05-undertow.mp3"
+     "src": "audio/fog-index/05-undertow.mp3"
     },
     {
      "name": "Glasshouse",
      "kind": "own",
      "dur": 32,
-     "src": "audio/paper-sun/06-glasshouse.mp3"
+     "src": "audio/fog-index/06-glasshouse.mp3"
     },
     {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 37,
-     "src": "audio/paper-sun/07-harbour-lights.mp3"
+     "src": "audio/fog-index/07-harbour-lights.mp3"
     },
     {
      "name": "Paper Moons",
      "kind": "stream",
      "dur": 42,
-     "src": "audio/paper-sun/08-paper-moons.mp3"
+     "src": "audio/fog-index/08-paper-moons.mp3"
+    }
+   ]
+  },
+  {
+   "title": "Still Water Radio",
+   "artist": "Mira Calloway",
+   "genre": "Ambient",
+   "art": "images/Lcviu.jpeg",
+   "tracks": [
+    {
+     "name": "Salt Lines",
+     "kind": "own",
+     "dur": 35,
+     "src": "audio/still-water-radio/01-salt-lines.mp3"
+    },
+    {
+     "name": "Undertow",
+     "kind": "stream",
+     "dur": 40,
+     "src": "audio/still-water-radio/02-undertow.mp3"
+    },
+    {
+     "name": "Glasshouse",
+     "kind": "buy",
+     "dur": 45,
+     "src": "audio/still-water-radio/03-glasshouse.mp3"
+    },
+    {
+     "name": "Harbour Lights",
+     "kind": "stream",
+     "dur": 29,
+     "src": "audio/still-water-radio/04-harbour-lights.mp3"
+    },
+    {
+     "name": "Paper Moons",
+     "kind": "own",
+     "dur": 34,
+     "src": "audio/still-water-radio/05-paper-moons.mp3"
+    }
+   ]
+  },
+  {
+   "title": "Soft Machines",
+   "artist": "Lumen Hall",
+   "genre": "Ambient",
+   "art": "images/KMwz0.jpeg",
+   "tracks": [
+    {
+     "name": "Harbour Lights",
+     "kind": "stream",
+     "dur": 42,
+     "src": "audio/soft-machines/01-harbour-lights.mp3"
+    },
+    {
+     "name": "Paper Moons",
+     "kind": "buy",
+     "dur": 47,
+     "src": "audio/soft-machines/02-paper-moons.mp3"
+    },
+    {
+     "name": "Slow Weather",
+     "kind": "stream",
+     "dur": 31,
+     "src": "audio/soft-machines/03-slow-weather.mp3"
+    },
+    {
+     "name": "Northbound",
+     "kind": "own",
+     "dur": 36,
+     "src": "audio/soft-machines/04-northbound.mp3"
+    },
+    {
+     "name": "Tidewater",
+     "kind": "stream",
+     "dur": 41,
+     "src": "audio/soft-machines/05-tidewater.mp3"
+    },
+    {
+     "name": "Low Hum",
+     "kind": "stream",
+     "dur": 46,
+     "src": "audio/soft-machines/06-low-hum.mp3"
+    }
+   ]
+  },
+  {
+   "title": "Pine & Ember",
+   "artist": "June Archer",
+   "genre": "Indie Folk",
+   "art": "images/eLH1L.jpeg",
+   "tracks": [
+    {
+     "name": "Northbound",
+     "kind": "buy",
+     "dur": 28,
+     "src": "audio/pine-ember/01-northbound.mp3"
+    },
+    {
+     "name": "Tidewater",
+     "kind": "stream",
+     "dur": 33,
+     "src": "audio/pine-ember/02-tidewater.mp3"
+    },
+    {
+     "name": "Low Hum",
+     "kind": "own",
+     "dur": 38,
+     "src": "audio/pine-ember/03-low-hum.mp3"
+    },
+    {
+     "name": "Afterglow",
+     "kind": "stream",
+     "dur": 43,
+     "src": "audio/pine-ember/04-afterglow.mp3"
+    },
+    {
+     "name": "Drift",
+     "kind": "stream",
+     "dur": 48,
+     "src": "audio/pine-ember/05-drift.mp3"
+    },
+    {
+     "name": "Coda",
+     "kind": "own",
+     "dur": 32,
+     "src": "audio/pine-ember/06-coda.mp3"
+    },
+    {
+     "name": "Salt Lines",
+     "kind": "stream",
+     "dur": 37,
+     "src": "audio/pine-ember/07-salt-lines.mp3"
+    }
+   ]
+  },
+  {
+   "title": "Wild Orchard",
+   "artist": "The Lantern Club",
+   "genre": "Indie Folk",
+   "art": "images/iafAj.jpeg",
+   "tracks": [
+    {
+     "name": "Afterglow",
+     "kind": "stream",
+     "dur": 35,
+     "src": "audio/wild-orchard/01-afterglow.mp3"
+    },
+    {
+     "name": "Drift",
+     "kind": "own",
+     "dur": 40,
+     "src": "audio/wild-orchard/02-drift.mp3"
+    },
+    {
+     "name": "Coda",
+     "kind": "stream",
+     "dur": 45,
+     "src": "audio/wild-orchard/03-coda.mp3"
+    },
+    {
+     "name": "Salt Lines",
+     "kind": "stream",
+     "dur": 29,
+     "src": "audio/wild-orchard/04-salt-lines.mp3"
+    },
+    {
+     "name": "Undertow",
+     "kind": "own",
+     "dur": 34,
+     "src": "audio/wild-orchard/05-undertow.mp3"
+    },
+    {
+     "name": "Glasshouse",
+     "kind": "stream",
+     "dur": 39,
+     "src": "audio/wild-orchard/06-glasshouse.mp3"
+    },
+    {
+     "name": "Harbour Lights",
+     "kind": "buy",
+     "dur": 44,
+     "src": "audio/wild-orchard/07-harbour-lights.mp3"
+    },
+    {
+     "name": "Paper Moons",
+     "kind": "own",
+     "dur": 28,
+     "src": "audio/wild-orchard/08-paper-moons.mp3"
+    }
+   ]
+  },
+  {
+   "title": "Kitchen Light",
+   "artist": "Rosa Vane",
+   "genre": "Indie Folk",
+   "art": "images/d7qH58.jpeg",
+   "tracks": [
+    {
+     "name": "Salt Lines",
+     "kind": "own",
+     "dur": 42,
+     "src": "audio/kitchen-light/01-salt-lines.mp3"
+    },
+    {
+     "name": "Undertow",
+     "kind": "stream",
+     "dur": 47,
+     "src": "audio/kitchen-light/02-undertow.mp3"
+    },
+    {
+     "name": "Glasshouse",
+     "kind": "stream",
+     "dur": 31,
+     "src": "audio/kitchen-light/03-glasshouse.mp3"
+    },
+    {
+     "name": "Harbour Lights",
+     "kind": "own",
+     "dur": 36,
+     "src": "audio/kitchen-light/04-harbour-lights.mp3"
+    },
+    {
+     "name": "Paper Moons",
+     "kind": "stream",
+     "dur": 41,
+     "src": "audio/kitchen-light/05-paper-moons.mp3"
+    }
+   ]
+  },
+  {
+   "title": "Pulse Garden",
+   "artist": "Vektor",
+   "genre": "Electronic",
+   "art": "images/SdI2o.jpeg",
+   "tracks": [
+    {
+     "name": "Harbour Lights",
+     "kind": "stream",
+     "dur": 28,
+     "src": "audio/pulse-garden/01-harbour-lights.mp3"
+    },
+    {
+     "name": "Paper Moons",
+     "kind": "stream",
+     "dur": 33,
+     "src": "audio/pulse-garden/02-paper-moons.mp3"
+    },
+    {
+     "name": "Slow Weather",
+     "kind": "own",
+     "dur": 38,
+     "src": "audio/pulse-garden/03-slow-weather.mp3"
+    },
+    {
+     "name": "Northbound",
+     "kind": "stream",
+     "dur": 43,
+     "src": "audio/pulse-garden/04-northbound.mp3"
+    },
+    {
+     "name": "Tidewater",
+     "kind": "buy",
+     "dur": 48,
+     "src": "audio/pulse-garden/05-tidewater.mp3"
+    },
+    {
+     "name": "Low Hum",
+     "kind": "own",
+     "dur": 32,
+     "src": "audio/pulse-garden/06-low-hum.mp3"
+    }
+   ]
+  },
+  {
+   "title": "Chrome Tides",
+   "artist": "Nova Drift",
+   "genre": "Electronic",
+   "art": "images/eLH1L.jpeg",
+   "tracks": [
+    {
+     "name": "Northbound",
+     "kind": "stream",
+     "dur": 35,
+     "src": "audio/chrome-tides/01-northbound.mp3"
+    },
+    {
+     "name": "Tidewater",
+     "kind": "own",
+     "dur": 40,
+     "src": "audio/chrome-tides/02-tidewater.mp3"
+    },
+    {
+     "name": "Low Hum",
+     "kind": "stream",
+     "dur": 45,
+     "src": "audio/chrome-tides/03-low-hum.mp3"
+    },
+    {
+     "name": "Afterglow",
+     "kind": "buy",
+     "dur": 29,
+     "src": "audio/chrome-tides/04-afterglow.mp3"
+    },
+    {
+     "name": "Drift",
+     "kind": "own",
+     "dur": 34,
+     "src": "audio/chrome-tides/05-drift.mp3"
+    },
+    {
+     "name": "Coda",
+     "kind": "stream",
+     "dur": 39,
+     "src": "audio/chrome-tides/06-coda.mp3"
+    },
+    {
+     "name": "Salt Lines",
+     "kind": "buy",
+     "dur": 44,
+     "src": "audio/chrome-tides/07-salt-lines.mp3"
+    }
+   ]
+  },
+  {
+   "title": "Afterhours Grid",
+   "artist": "Oslo Rooms",
+   "genre": "Electronic",
+   "art": "images/KMwz0.jpeg",
+   "tracks": [
+    {
+     "name": "Afterglow",
+     "kind": "own",
+     "dur": 42,
+     "src": "audio/afterhours-grid/01-afterglow.mp3"
+    },
+    {
+     "name": "Drift",
+     "kind": "stream",
+     "dur": 47,
+     "src": "audio/afterhours-grid/02-drift.mp3"
+    },
+    {
+     "name": "Coda",
+     "kind": "buy",
+     "dur": 31,
+     "src": "audio/afterhours-grid/03-coda.mp3"
+    },
+    {
+     "name": "Salt Lines",
+     "kind": "own",
+     "dur": 36,
+     "src": "audio/afterhours-grid/04-salt-lines.mp3"
+    },
+    {
+     "name": "Undertow",
+     "kind": "stream",
+     "dur": 41,
+     "src": "audio/afterhours-grid/05-undertow.mp3"
+    },
+    {
+     "name": "Glasshouse",
+     "kind": "buy",
+     "dur": 46,
+     "src": "audio/afterhours-grid/06-glasshouse.mp3"
+    },
+    {
+     "name": "Harbour Lights",
+     "kind": "stream",
+     "dur": 30,
+     "src": "audio/afterhours-grid/07-harbour-lights.mp3"
+    },
+    {
+     "name": "Paper Moons",
+     "kind": "own",
+     "dur": 35,
+     "src": "audio/afterhours-grid/08-paper-moons.mp3"
+    }
+   ]
+  },
+  {
+   "title": "Velvet Corner",
+   "artist": "Ines Moreau",
+   "genre": "Jazz",
+   "art": "images/d7qH58.jpeg",
+   "tracks": [
+    {
+     "name": "Salt Lines",
+     "kind": "stream",
+     "dur": 28,
+     "src": "audio/velvet-corner/01-salt-lines.mp3"
+    },
+    {
+     "name": "Undertow",
+     "kind": "buy",
+     "dur": 33,
+     "src": "audio/velvet-corner/02-undertow.mp3"
+    },
+    {
+     "name": "Glasshouse",
+     "kind": "own",
+     "dur": 38,
+     "src": "audio/velvet-corner/03-glasshouse.mp3"
+    },
+    {
+     "name": "Harbour Lights",
+     "kind": "stream",
+     "dur": 43,
+     "src": "audio/velvet-corner/04-harbour-lights.mp3"
+    },
+    {
+     "name": "Paper Moons",
+     "kind": "buy",
+     "dur": 48,
+     "src": "audio/velvet-corner/05-paper-moons.mp3"
+    }
+   ]
+  },
+  {
+   "title": "After the Last Set",
+   "artist": "The Moreau Quartet",
+   "genre": "Jazz",
+   "art": "images/iafAj.jpeg",
+   "tracks": [
+    {
+     "name": "Harbour Lights",
+     "kind": "buy",
+     "dur": 35,
+     "src": "audio/after-the-last-set/01-harbour-lights.mp3"
+    },
+    {
+     "name": "Paper Moons",
+     "kind": "own",
+     "dur": 40,
+     "src": "audio/after-the-last-set/02-paper-moons.mp3"
+    },
+    {
+     "name": "Slow Weather",
+     "kind": "stream",
+     "dur": 45,
+     "src": "audio/after-the-last-set/03-slow-weather.mp3"
+    },
+    {
+     "name": "Northbound",
+     "kind": "buy",
+     "dur": 29,
+     "src": "audio/after-the-last-set/04-northbound.mp3"
+    },
+    {
+     "name": "Tidewater",
+     "kind": "stream",
+     "dur": 34,
+     "src": "audio/after-the-last-set/05-tidewater.mp3"
+    },
+    {
+     "name": "Low Hum",
+     "kind": "own",
+     "dur": 39,
+     "src": "audio/after-the-last-set/06-low-hum.mp3"
+    }
+   ]
+  },
+  {
+   "title": "Brass Weather",
+   "artist": "Theo Lindqvist",
+   "genre": "Jazz",
+   "art": "images/eLH1L.jpeg",
+   "tracks": [
+    {
+     "name": "Northbound",
+     "kind": "own",
+     "dur": 42,
+     "src": "audio/brass-weather/01-northbound.mp3"
+    },
+    {
+     "name": "Tidewater",
+     "kind": "stream",
+     "dur": 47,
+     "src": "audio/brass-weather/02-tidewater.mp3"
+    },
+    {
+     "name": "Low Hum",
+     "kind": "buy",
+     "dur": 31,
+     "src": "audio/brass-weather/03-low-hum.mp3"
+    },
+    {
+     "name": "Afterglow",
+     "kind": "stream",
+     "dur": 36,
+     "src": "audio/brass-weather/04-afterglow.mp3"
+    },
+    {
+     "name": "Drift",
+     "kind": "own",
+     "dur": 41,
+     "src": "audio/brass-weather/05-drift.mp3"
+    },
+    {
+     "name": "Coda",
+     "kind": "stream",
+     "dur": 46,
+     "src": "audio/brass-weather/06-coda.mp3"
+    },
+    {
+     "name": "Salt Lines",
+     "kind": "stream",
+     "dur": 30,
+     "src": "audio/brass-weather/07-salt-lines.mp3"
+    }
+   ]
+  },
+  {
+   "title": "Signal Fires",
+   "artist": "Tremor Lines",
+   "genre": "Post-Rock",
+   "art": "images/KMwz0.jpeg",
+   "tracks": [
+    {
+     "name": "Afterglow",
+     "kind": "stream",
+     "dur": 28,
+     "src": "audio/signal-fires/01-afterglow.mp3"
+    },
+    {
+     "name": "Drift",
+     "kind": "buy",
+     "dur": 33,
+     "src": "audio/signal-fires/02-drift.mp3"
+    },
+    {
+     "name": "Coda",
+     "kind": "stream",
+     "dur": 38,
+     "src": "audio/signal-fires/03-coda.mp3"
+    },
+    {
+     "name": "Salt Lines",
+     "kind": "own",
+     "dur": 43,
+     "src": "audio/signal-fires/04-salt-lines.mp3"
+    },
+    {
+     "name": "Undertow",
+     "kind": "stream",
+     "dur": 48,
+     "src": "audio/signal-fires/05-undertow.mp3"
+    },
+    {
+     "name": "Glasshouse",
+     "kind": "stream",
+     "dur": 32,
+     "src": "audio/signal-fires/06-glasshouse.mp3"
+    },
+    {
+     "name": "Harbour Lights",
+     "kind": "own",
+     "dur": 37,
+     "src": "audio/signal-fires/07-harbour-lights.mp3"
+    },
+    {
+     "name": "Paper Moons",
+     "kind": "stream",
+     "dur": 42,
+     "src": "audio/signal-fires/08-paper-moons.mp3"
+    }
+   ]
+  },
+  {
+   "title": "Coastline Collapse",
+   "artist": "Echo Cartography",
+   "genre": "Post-Rock",
+   "art": "images/SdI2o.jpeg",
+   "tracks": [
+    {
+     "name": "Salt Lines",
+     "kind": "buy",
+     "dur": 35,
+     "src": "audio/coastline-collapse/01-salt-lines.mp3"
+    },
+    {
+     "name": "Undertow",
+     "kind": "stream",
+     "dur": 40,
+     "src": "audio/coastline-collapse/02-undertow.mp3"
+    },
+    {
+     "name": "Glasshouse",
+     "kind": "own",
+     "dur": 45,
+     "src": "audio/coastline-collapse/03-glasshouse.mp3"
+    },
+    {
+     "name": "Harbour Lights",
+     "kind": "stream",
+     "dur": 29,
+     "src": "audio/coastline-collapse/04-harbour-lights.mp3"
+    },
+    {
+     "name": "Paper Moons",
+     "kind": "stream",
+     "dur": 34,
+     "src": "audio/coastline-collapse/05-paper-moons.mp3"
+    }
+   ]
+  },
+  {
+   "title": "We Were Satellites",
+   "artist": "Halden",
+   "genre": "Post-Rock",
+   "art": "images/d7qH58.jpeg",
+   "tracks": [
+    {
+     "name": "Harbour Lights",
+     "kind": "stream",
+     "dur": 42,
+     "src": "audio/we-were-satellites/01-harbour-lights.mp3"
+    },
+    {
+     "name": "Paper Moons",
+     "kind": "own",
+     "dur": 47,
+     "src": "audio/we-were-satellites/02-paper-moons.mp3"
+    },
+    {
+     "name": "Slow Weather",
+     "kind": "stream",
+     "dur": 31,
+     "src": "audio/we-were-satellites/03-slow-weather.mp3"
+    },
+    {
+     "name": "Northbound",
+     "kind": "stream",
+     "dur": 36,
+     "src": "audio/we-were-satellites/04-northbound.mp3"
+    },
+    {
+     "name": "Tidewater",
+     "kind": "own",
+     "dur": 41,
+     "src": "audio/we-were-satellites/05-tidewater.mp3"
+    },
+    {
+     "name": "Low Hum",
+     "kind": "stream",
+     "dur": 46,
+     "src": "audio/we-were-satellites/06-low-hum.mp3"
+    }
+   ]
+  },
+  {
+   "title": "Paper Sun",
+   "artist": "Halden",
+   "genre": "Album of the month",
+   "art": "images/d7qH58.jpeg",
+   "tracks": [
+    {
+     "name": "Northbound",
+     "kind": "own",
+     "dur": 28,
+     "src": "audio/paper-sun/01-northbound.mp3"
+    },
+    {
+     "name": "Tidewater",
+     "kind": "stream",
+     "dur": 33,
+     "src": "audio/paper-sun/02-tidewater.mp3"
+    },
+    {
+     "name": "Low Hum",
+     "kind": "stream",
+     "dur": 38,
+     "src": "audio/paper-sun/03-low-hum.mp3"
+    },
+    {
+     "name": "Afterglow",
+     "kind": "own",
+     "dur": 43,
+     "src": "audio/paper-sun/04-afterglow.mp3"
+    },
+    {
+     "name": "Drift",
+     "kind": "stream",
+     "dur": 48,
+     "src": "audio/paper-sun/05-drift.mp3"
+    },
+    {
+     "name": "Coda",
+     "kind": "buy",
+     "dur": 32,
+     "src": "audio/paper-sun/06-coda.mp3"
+    },
+    {
+     "name": "Salt Lines",
+     "kind": "own",
+     "dur": 37,
+     "src": "audio/paper-sun/07-salt-lines.mp3"
     }
    ]
   }

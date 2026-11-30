@@ -12,7 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#05060A;color:#fff;font-family:Geist,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none}
+html,body{height:100%;background:#05060A;color:#fff;font-family:Geist,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none}
+#c{touch-action:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;cursor:grab}
 canvas.drag{cursor:grabbing}
 .mono{font-family:"Geist Mono",monospace;letter-spacing:.06em;font-size:10px;color:#ffffff80}
@@ -20,7 +21,10 @@ header{position:fixed;top:calc(18px + env(safe-area-inset-top));left:20px;right:
 header h1{font-size:24px;font-weight:700;letter-spacing:-.6px}
 .pill{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:#ffffff0f;border:1px solid #ffffff1f;color:#fff;pointer-events:auto}
 .dot{width:6px;height:6px;border-radius:50%;background:#FF6A3D;box-shadow:0 0 8px #FF6A3D}
-#chips{position:fixed;top:calc(82px + env(safe-area-inset-top));left:0;right:0;display:flex;gap:8px;padding:0 20px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
+#chips{position:fixed;top:calc(82px + env(safe-area-inset-top));left:0;right:0;display:flex;gap:8px;padding:0 20px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain;cursor:grab;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 28px),transparent)}
+#chips::after{content:'';flex:none;width:12px}
+#chips.dragging{cursor:grabbing}
 #chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid #ffffff26;background:#ffffff08;color:#ffffffb3;border-radius:999px;padding:7px 12px;font:500 11px "Geist Mono";letter-spacing:.05em;cursor:pointer;white-space:nowrap}
 .chip b{font-weight:500;color:#ffffff59;margin-left:6px}
@@ -34,7 +38,7 @@ body.deep #hint{bottom:calc(144px + env(safe-area-inset-bottom))}
 body.deep #legend{justify-content:flex-start;left:20px;bottom:calc(104px + env(safe-area-inset-bottom))}
 #legend span{display:flex;gap:6px;align-items:center}
 .sw{width:8px;height:8px;border-radius:50%;border:1.2px solid #fff}
-#player{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;padding:10px 10px 10px 12px;border-radius:20px;background:#11131acc;border:1px solid #ffffff1a;backdrop-filter:blur(20px)}
+#player{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;padding:10px 10px 10px 12px;border-radius:20px;background:#11131a40;border:1px solid #ffffff1a;backdrop-filter:blur(20px)}
 #player img{width:42px;height:42px;border-radius:50%;object-fit:cover}
 #player .t{flex:1;min-width:0}
 #player .t b{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -68,11 +72,11 @@ const IMG=i=>'images/'+ART_FILES[i];
    R = orbit radius, ph = start angle, w = orbit speed (rad/s), inc = orbit tilt.
    An album may list a 2nd genre (g2) -> drawn as a dashed bridge line. */
 const GENRES=[
- {n:'Ambient',     R:430, ph:0.2, w:.020, inc:.10},
- {n:'Indie Folk',  R:620, ph:1.6, w:.014, inc:-.14},
- {n:'Electronic',  R:520, ph:2.9, w:.017, inc:.18},
- {n:'Jazz',        R:720, ph:4.1, w:.011, inc:-.08},
- {n:'Post-Rock',   R:580, ph:5.2, w:.015, inc:.12}];
+ {n:'Ambient',     R:600, ph:0.2, w:.015, inc:.10},
+ {n:'Indie Folk',  R:870, ph:1.6, w:.015, inc:-.14},
+ {n:'Electronic',  R:730, ph:2.9, w:.015, inc:.18},
+ {n:'Jazz',        R:1000, ph:4.1, w:.015, inc:-.08},
+ {n:'Post-Rock',   R:810, ph:5.2, w:.015, inc:.12}];   // same w for all so galaxies never drift into each other
 GENRES.forEach(G=>G.c=[0,0,0]);
 const ALB=[
  {n:'Low Tide Hours',a:'Mira Calloway',g:0,img:IMG(0),r:50},
@@ -90,13 +94,28 @@ const ALB=[
  {n:'Long Horizon',a:'Tremor Lines',g:4,g2:0,img:IMG(0),r:42},
  {n:'Northern Wires',a:'Tremor Lines',g:4,img:IMG(3),r:36},
  {n:'Glacier Static',a:'Halden',g:4,img:IMG(5),r:32},
+ {n:'Fog Index',a:'Halden',g:0,img:IMG(2),r:28},
+ {n:'Still Water Radio',a:'Mira Calloway',g:0,img:IMG(3),r:30},
+ {n:'Soft Machines',a:'Lumen Hall',g:0,g2:2,img:IMG(1),r:28},
+ {n:'Pine & Ember',a:'June Archer',g:1,img:IMG(0),r:34},
+ {n:'Wild Orchard',a:'The Lantern Club',g:1,img:IMG(5),r:30},
+ {n:'Kitchen Light',a:'Rosa Vane',g:1,img:IMG(2),r:28},
+ {n:'Pulse Garden',a:'Vektor',g:2,img:IMG(4),r:34},
+ {n:'Chrome Tides',a:'Nova Drift',g:2,img:IMG(0),r:30},
+ {n:'Afterhours Grid',a:'Oslo Rooms',g:2,img:IMG(1),r:28},
+ {n:'Velvet Corner',a:'Ines Moreau',g:3,img:IMG(2),r:34},
+ {n:'After the Last Set',a:'The Moreau Quartet',g:3,img:IMG(5),r:30},
+ {n:'Brass Weather',a:'Theo Lindqvist',g:3,g2:1,img:IMG(0),r:30},
+ {n:'Signal Fires',a:'Tremor Lines',g:4,img:IMG(1),r:34},
+ {n:'Coastline Collapse',a:'Echo Cartography',g:4,img:IMG(4),r:30},
+ {n:'We Were Satellites',a:'Halden',g:4,g2:2,img:IMG(2),r:28},
  {n:'Paper Sun',a:'Halden',g:-1,sun:true,img:IMG(2),r:92}];   // ☀ album of the month (keep last)
 const SUN=ALB.length-1;ALB[SUN].p=[0,0,0];
 const BRIDGES=[[0,1],[0,2],[0,4],[1,3],[2,4]];  // related genres (faint long lines)
 
 /* layout: each genre's albums sit on a ring around their (moving) galaxy core */
 GENRES.forEach((g,gi)=>{const m=ALB.filter(a=>a.g===gi);g.albums=m.map(a=>ALB.indexOf(a));
- m.forEach((a,k)=>{const n=m.length,th=k/n*Math.PI*2+gi*.7,R=n<3?120:150+(k%2)*20;
+ m.forEach((a,k)=>{const n=m.length,th=k/n*Math.PI*2+gi*.7,R=n<3?120:110+n*14+(k%2)*20;
   a.o=[R*Math.cos(th),((k%3)-1)*34,R*Math.sin(th)*.75]})});
 function updateOrbits(t){GENRES.forEach(G=>{const a=G.ph+t*G.w;G.c=[Math.cos(a)*G.R,Math.sin(a)*G.R*Math.sin(G.inc),Math.sin(a)*G.R*Math.cos(G.inc)]});
  ALB.forEach(a=>{if(!a.sun){const c=GENRES[a.g].c;a.p=[c[0]+a.o[0],c[1]+a.o[1],c[2]+a.o[2]]}})}
@@ -115,13 +134,13 @@ const HOME=[0,0,0];
 function rot(p){let[x,y,z]=[p[0]-focus[0],p[1]-focus[1],p[2]-focus[2]];const cy=Math.cos(yaw),sy=Math.sin(yaw);[x,z]=[x*cy-z*sy,x*sy+z*cy];const cp=Math.cos(pitch),sp=Math.sin(pitch);[y,z]=[y*cp-z*sp,y*sp+z*cp];return[x,y,z]}
 function proj(p){const[x,y,z]=rot(p);const zz=z+dist;if(zz<40)return null;const f=560/zz;return{x:W/2+x*f,y:H*.5+y*f,s:f,z:zz}}
 function trackPos(al,ai,t,ti){const tr=al.tr[ti];
- if(focused===ai){const a=tr.ph+t*.08+spinOff;const R=(al.sun?al.r*1.55:al.r*2.1)+(ti%2)*16;const X=Math.cos(a)*R,Y=Math.sin(a)*R*.42,Z=Math.sin(a)*R*.9;const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);const y=Y*cp+Z*sp,z1=-Y*sp+Z*cp;const x=X*cy+z1*sy,z=-X*sy+z1*cy;return[al.p[0]+x,al.p[1]+y,al.p[2]+z]}
+ if(focused===ai){const a=tr.ph+spinOff;const R=(al.sun?al.r*1.55:al.r*2.1)+(ti%2)*16;const X=Math.cos(a)*R,Y=Math.sin(a)*R*.42,Z=Math.sin(a)*R*.9;const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);const y=Y*cp+Z*sp,z1=-Y*sp+Z*cp;const x=X*cy+z1*sy,z=-X*sy+z1*cy;return[al.p[0]+x,al.p[1]+y,al.p[2]+z]}
  const a=tr.ph+t*al.spin;const R=al.r*1.8+(ti%3)*8;let x=Math.cos(a)*R,y=0,z=Math.sin(a)*R;const c=Math.cos(al.tilt),s=Math.sin(al.tilt);[y,z]=[y*c-z*s,y*s+z*c];return[al.p[0]+x,al.p[1]+y,al.p[2]+z]}
 function line(p,q,a,dash){ctx.strokeStyle=`rgba(255,255,255,${a})`;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.setLineDash([])}
 const inGenre=(ai,gi)=>ALB[ai].g===gi||ALB[ai].g2===gi;
 
 let hits=[];
-function draw(){time+=1/60;updateOrbits(time*ORBIT_SPEED);ctx.clearRect(0,0,W,H);const L=level();
+function draw(){if(focused<0)time+=1/60;updateOrbits(time*ORBIT_SPEED);ctx.clearRect(0,0,W,H);const L=level();
  const g=ctx.createRadialGradient(W/2,H*.5,0,W/2,H*.5,Math.max(W,H)*.8);g.addColorStop(0,'#12141C');g.addColorStop(.6,'#05060A');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  for(const s of stars){const p=proj(s);if(!p)continue;ctx.globalAlpha=(.15+s[3]*.5)*Math.min(1,p.s*5);ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,s[3]>.85?2:1,s[3]>.85?2:1)}ctx.globalAlpha=1;
  hits=[];const items=[];ctx.lineWidth=1;
@@ -196,7 +215,7 @@ function setUI(){const L=level();
  $('back').style.display=L?'flex':'none';document.body.classList.toggle('deep',!!L);
  $('back').textContent=L===2&&fGenre>=0?'← '+GENRES[fGenre].n.toUpperCase():'← ALL GENRES';
  $('hint').textContent=L===0?'DRAG TO ORBIT · TAP A GENRE · PINCH TO ZOOM':L===1?'':'DRAG TO SPIN THE ORBIT · TAP A TRACK';
- document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',+c.dataset.g===fGenre))}
+ document.querySelectorAll('.chip').forEach(c=>{const on=+c.dataset.g===fGenre;c.classList.toggle('on',on);if(on)chips.scrollTo({left:c.offsetLeft-(chips.clientWidth-c.offsetWidth)/2,behavior:'smooth'})})}
 function focusGenre(gi){fGenre=gi;focused=-1;tfocus=GENRES[gi].c.slice();tdist=DIST_GENRE;tpitch=-.85;vp=0;setUI()}
 function focusAlbum(i){if(ALB[i].sun)fGenre=-1;else if(fGenre<0||!inGenre(i,fGenre))fGenre=ALB[i].g;focused=i;tfocus=ALB[i].p.slice();tdist=ALB[i].sun?760:DIST_ALBUM;setUI()}
 function goHome(){fGenre=-1;focused=-1;tfocus=HOME.slice();tdist=DIST_ALL;tpitch=-.68;setUI()}
@@ -204,6 +223,12 @@ $('back').onclick=()=>{if(focused>=0&&fGenre>=0)focusGenre(fGenre);else goHome()
 const chips=$('chips');
 [{n:'All',g:-1},...GENRES.map((G,i)=>({n:G.n,g:i}))].forEach(c=>{const b=document.createElement('button');b.className='chip';b.dataset.g=c.g;
  b.innerHTML=c.n+(c.g>=0?`<b>${ALB.filter((a,i)=>inGenre(i,c.g)).length}</b>`:'');b.onclick=()=>c.g<0?goHome():focusGenre(c.g);chips.appendChild(b)});
+/* mouse: drag or use the wheel to slide the genre row (touch scrolls natively) */
+{let drag=null;
+ chips.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')drag={x:e.clientX,left:chips.scrollLeft,moved:false}});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4){drag.moved=true;chips.classList.add('dragging')}if(drag.moved)chips.scrollLeft=drag.left-dx});
+ addEventListener('pointerup',()=>{if(drag?.moved)chips.addEventListener('click',e=>{e.stopPropagation();e.preventDefault()},{capture:true,once:true});drag=null;chips.classList.remove('dragging')});
+ chips.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){chips.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})}
 
 /* ---------- input ---------- */
 let down=null,moved=0,pinch=null;
@@ -227,8 +252,8 @@ function syncAudio(){const tr=ALB[now.al].tr[now.t],src=new URL(tr.src,location.
 audio.ontimeupdate=()=>{const ps=$('psub'),tr=ALB[now.al].tr[now.t];ps.textContent=ps.dataset.base+' · '+fmtT(audio.currentTime)+' / '+fmtT(audio.duration||tr.dur)};
 audio.onended=()=>{const al=ALB[now.al];for(let k=1;k<=al.tr.length;k++){const t=(now.t+k)%al.tr.length;if(al.tr[t].k!=='buy'){now={al:now.al,t};break}}setPlayer()};
 audio.onerror=()=>toast('Couldn’t load audio for '+ALB[now.al].tr[now.t].n);
-function setPlayer(){const al=ALB[now.al],tr=al.tr[now.t];$('pname').textContent=tr.n;$('pimg').src=al.img;const ps=$('psub');$('own').style.display=tr.k==='own'?'none':'block';
- if(tr.k==='own'){ps.textContent='OWNED · FREE';ps.style.color='#ffffff80';playing=true}else if(tr.k==='buy'){ps.textContent='NOT OWNED · $1.29';ps.style.color='#ffffff80';playing=false}else{ps.textContent='STREAMING · USES TIME';ps.style.color=OR;playing=true}ps.dataset.base=ps.textContent;setPP();syncAudio()}
+function setPlayer(autoplay=true){const al=ALB[now.al],tr=al.tr[now.t];$('pname').textContent=tr.n;$('pimg').src=al.img;const ps=$('psub');$('own').style.display=tr.k==='own'?'none':'block';
+ if(tr.k==='own'){ps.textContent='OWNED · FREE';ps.style.color='#ffffff80';playing=autoplay}else if(tr.k==='buy'){ps.textContent='NOT OWNED · $1.29';ps.style.color='#ffffff80';playing=false}else{ps.textContent='STREAMING · USES TIME';ps.style.color=OR;playing=autoplay}ps.dataset.base=ps.textContent;setPP();syncAudio()}
 function setPP(){$('ppi').innerHTML=playing?'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="M7 5l12 7-12 7z"/>'}
 $('pp').onclick=()=>{const tr=ALB[now.al].tr[now.t];if(tr.k==='buy'){toast('Buy this track to play it');return}playing=!playing;setPP();syncAudio()};
 $('own').onclick=()=>{location.href='owned.html'};
@@ -240,13 +265,28 @@ $('player').onclick=e=>{
  location.href='owned.html?'+params;
 };
 function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,1800)}
-setInterval(()=>{const tr=ALB[now.al].tr[now.t];if(!audio.paused&&tr.k==='stream'&&quota>0){quota-=1;const h=Math.floor(quota/3600),m=Math.floor(quota%3600/60);$('quota').textContent=`${h}H ${String(m).padStart(2,'0')}M LEFT`}},1000);
+function showQuota(){const h=Math.floor(quota/3600),m=Math.floor(quota%3600/60);$('quota').textContent=`${h}H ${String(m).padStart(2,'0')}M LEFT`}
+setInterval(()=>{const tr=ALB[now.al].tr[now.t];if(!audio.paused&&tr.k==='stream'&&quota>0){quota-=1;showQuota()}},1000);
 
 (function anim(){if(focused>=0)tfocus=ALB[focused].p.slice();else if(fGenre>=0)tfocus=GENRES[fGenre].c.slice();
  if(tpitch!==null&&!down){pitch+=(tpitch-pitch)*.06;if(Math.abs(tpitch-pitch)<.002)tpitch=null}
  if(!down&&focused<0){yaw+=vy;pitch=Math.max(-1.2,Math.min(1.2,pitch+vp));vy+=(.0012-vy)*.02;vp*=.94}
  dist+=(tdist-dist)*.07;for(let k=0;k<3;k++)focus[k]+=(tfocus[k]-focus[k])*.07;requestAnimationFrame(anim)})();
-setUI();setPlayer();draw();
+/* ---------- keep view + player across page visits (e.g. album list and back) ---------- */
+const SAVE_KEY='mu.universe';
+function saveState(){try{sessionStorage.setItem(SAVE_KEY,JSON.stringify({yaw,pitch,tdist,time,spinOff,fGenre,focused,now,pos:audio.currentTime||0,quota}))}catch{}}
+function restoreState(){let s;try{s=JSON.parse(sessionStorage.getItem(SAVE_KEY))}catch{}
+ if(!s||!ALB[s.now?.al]?.tr[s.now.t])return 0;
+ ({yaw,pitch,time,spinOff,fGenre,focused,now,quota}=s);dist=tdist=s.tdist;vy=0;tpitch=null;
+ updateOrbits(time*ORBIT_SPEED);focus=(focused>=0?ALB[focused].p:fGenre>=0?GENRES[fGenre].c:HOME).slice();tfocus=focus.slice();
+ showQuota();return s.pos||0}
+addEventListener('pagehide',saveState);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveState()});
+// coming back via the browser's back button can restore this page from bfcache with audio already stopped
+addEventListener('pageshow',e=>{if(e.persisted){playing=false;audio.pause();setPP()}});
+
+const resumeAt=restoreState();
+setUI();setPlayer(false);if(resumeAt)audio.currentTime=resumeAt;draw();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 document.addEventListener('gesturestart',e=>e.preventDefault());
 </script></body></html>
