@@ -17,8 +17,7 @@ window.MU = (() => {
     title: 'Low Tide Hours',
     artist: 'Mira Calloway',
     art: ART.lowTideHours,
-    ownAllPrice: 7.49,
-    trackPrice: 1.29,
+    trackPrice: window.MUCart.TRACK_PRICE,
     tracks: window.MU_CATALOG.albums.find(a => a.title === 'Low Tide Hours').tracks.map(t => ({ ...t })),
   };
 

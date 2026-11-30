@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#05060A">
+  <title>Cart · Music Universe</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#05060a;--accent:#ff6a3d;--text:#fff;--muted:#ffffff80;--border:#ffffff1f}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{min-height:100%;background:radial-gradient(85% 45% at 50% -5%,#171923 0%,var(--bg) 65%);color:var(--text);font-family:Geist,system-ui,sans-serif}
+    button,a,input,select{font:inherit;color:inherit}
+    button{cursor:pointer}
+    [hidden]{display:none!important}
+    .shell{width:min(100%,980px);min-height:100dvh;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+    .eyebrow,.mono{font:500 10px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    h1{font-size:32px;letter-spacing:-1px;margin-top:4px}
+    h2{font-size:15px;margin-bottom:12px}
+    .back{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--border);border-radius:999px;text-decoration:none;background:#ffffff08;font-size:13px;white-space:nowrap}
+    .steps{display:flex;gap:8px;margin-bottom:20px}
+    .steps span{flex:1;height:3px;border-radius:2px;background:#ffffff14}
+    .steps span.on{background:var(--accent)}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+    .panel{border:1px solid var(--border);border-radius:18px;background:#ffffff06;padding:16px}
+    .sticky{position:sticky;top:16px}
+    .line{display:grid;grid-template-columns:48px minmax(0,1fr) auto 32px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff12}
+    .line:last-child{border-bottom:0}
+    .line.compact{grid-template-columns:36px minmax(0,1fr) auto;padding:8px 0}
+    .art{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid #ffffff26}
+    .compact .art{width:36px;height:36px}
+    .art.track{border-radius:12px}
+    .name{min-width:0}
+    .name b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .name span{display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .price{font:500 13px "Geist Mono",monospace}
+    .x{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--muted)}
+    .x:hover{color:#fff;border-color:#ffffff55}
+    .empty{padding:36px 10px;text-align:center;color:var(--muted)}
+    .empty a{color:#fff}
+    .rows{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+    .row{display:flex;justify-content:space-between;font-size:13px;color:#ffffffb3}
+    .row.total{margin-top:6px;padding-top:12px;border-top:1px solid var(--border);font-size:16px;font-weight:600;color:#fff}
+    .note{margin-top:10px;color:var(--muted);font-size:12px;line-height:1.45}
+    .cta{width:100%;height:48px;margin-top:14px;border:0;border-radius:999px;background:#fff;color:var(--bg);font-size:15px;font-weight:600}
+    .cta:disabled{opacity:.35;cursor:not-allowed}
+    .ghost{background:none;border:1px solid var(--border);color:#fff}
+    .more{margin-top:28px}
+    .search{width:100%;height:42px;border:1px solid var(--border);border-radius:999px;background:#ffffff08;color:#fff;padding:0 14px;outline:none;margin-bottom:6px}
+    .search:focus{border-color:#ffffff66}
+    .add{height:30px;padding:0 12px;border-radius:999px;border:1px solid #ffffff33;background:none;font:500 10px "Geist Mono",monospace;letter-spacing:.05em;white-space:nowrap}
+    .add:hover{border-color:#fff}
+    .add.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+    .add:disabled{opacity:.4;cursor:default;border-color:#ffffff22}
+    details.album{border-bottom:1px solid #ffffff12}
+    details.album summary{list-style:none;display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 0;cursor:pointer}
+    details.album summary::-webkit-details-marker{display:none}
+    details.album summary .chev{color:var(--muted);transition:transform .2s;font-size:11px}
+    details.album[open] summary .chev{transform:rotate(90deg)}
+    details.album .tracks{padding:0 0 8px 48px}
+    .t-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;height:38px;border-top:1px solid #ffffff0b;font-size:13px}
+    .t-row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .upsell{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+    form{display:flex;flex-direction:column;gap:20px}
+    fieldset{border:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    legend{font-size:15px;font-weight:600;margin-bottom:10px}
+    label{display:flex;flex-direction:column;gap:6px;grid-column:1/-1}
+    label.half{grid-column:auto}
+    label span{font:500 9px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    input.f,select.f{height:44px;border:1px solid var(--border);border-radius:12px;background:#ffffff08;color:#fff;padding:0 12px;outline:none;width:100%}
+    select.f option{background:#11131a}
+    input.f:focus,select.f:focus{border-color:#ffffff66}
+    input.f[aria-invalid=true]{border-color:var(--accent)}
+    .err{color:#ff9b7d;font-size:11px;min-height:0}
+    .methods{display:flex;gap:8px;grid-column:1/-1}
+    .methods label{flex:1;flex-direction:row;align-items:center;justify-content:center;gap:8px;height:44px;border:1px solid var(--border);border-radius:12px;font-size:13px;cursor:pointer}
+    .methods label:has(input:checked){border-color:#fff;background:#ffffff0f}
+    .methods label:has(input:disabled){opacity:.4;cursor:not-allowed}
+    .methods input{accent-color:var(--accent)}
+    .banner{grid-column:1/-1;padding:10px 12px;border:1px dashed #ff6a3d88;border-radius:12px;color:#ffb39b;font-size:12px;line-height:1.45}
+    .check{flex-direction:row;align-items:center;gap:8px;font-size:13px;color:#ffffffb3}
+    .check input{accent-color:var(--accent);width:16px;height:16px}
+    .done{text-align:center;padding:40px 10px 10px}
+    .done .ok{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:var(--accent);font-size:28px;box-shadow:0 0 40px #ff6a3d66}
+    .done h2{font-size:24px;margin-bottom:6px}
+    .done .actions{display:flex;gap:10px;max-width:420px;margin:20px auto 0}
+    .done .actions a{flex:1;display:grid;place-items:center;text-decoration:none}
+    .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 14px;border-radius:999px;background:#11131aee;border:1px solid #ffffff26;font-size:12px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+    .toast.show{opacity:1}
+    @media(max-width:760px){.shell{padding-inline:14px}.layout{grid-template-columns:1fr;gap:20px}.sticky{position:static}h1{font-size:28px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div><div class="eyebrow" id="eyebrow">Music Universe</div><h1 id="title">Cart</h1></div>
+      <a class="back" id="back" href="universe.html">← Universe</a>
+    </header>
+    <div class="steps" aria-hidden="true"><span data-step="cart"></span><span data-step="checkout"></span><span data-step="done"></span></div>
+
+    <!-- ============ Cart ============ -->
+    <section id="view-cart" class="layout">
+      <div>
+        <div class="panel"><div id="lines"></div></div>
+        <section class="more" aria-labelledby="more-title">
+          <h2 id="more-title">Add more tracks & albums</h2>
+          <div id="upsell" class="upsell"></div>
+          <input class="search" id="search" type="search" placeholder="Search albums, artists or tracks" aria-label="Search albums, artists or tracks">
+          <div id="browse"></div>
+        </section>
+      </div>
+      <aside class="panel sticky" aria-label="Order summary">
+        <h2>Summary</h2>
+        <div class="rows">
+          <div class="row"><span id="itemCount">0 items</span><span id="subtotal">$0.00</span></div>
+          <div class="row"><span>Tax</span><span>Calculated at payment</span></div>
+          <div class="row total"><span>Total</span><span id="total">$0.00</span></div>
+        </div>
+        <button class="cta" id="toCheckout">Checkout</button>
+        <p class="note">Owned tracks play free forever and never use your streaming time.</p>
+      </aside>
+    </section>
+
+    <!-- ============ Checkout ============ -->
+    <section id="view-checkout" class="layout" hidden>
+      <form id="form" class="panel" novalidate>
+        <fieldset>
+          <legend>Contact</legend>
+          <label><span>Email for receipt</span><input class="f" name="email" type="email" autocomplete="email" required placeholder="you@example.com"><em class="err"></em></label>
+        </fieldset>
+        <fieldset>
+          <legend>Billing</legend>
+          <label><span>Full name</span><input class="f" name="name" autocomplete="name" required><em class="err"></em></label>
+          <label class="half"><span>Country</span><select class="f" name="country" autocomplete="country" required>
+            <option value="">Select…</option><option>Indonesia</option><option>Singapore</option><option>Malaysia</option><option>Australia</option><option>Japan</option><option>United Kingdom</option><option>United States</option><option>Other</option>
+          </select><em class="err"></em></label>
+          <label class="half"><span>Postal code</span><input class="f" name="postal" autocomplete="postal-code" required inputmode="numeric"><em class="err"></em></label>
+        </fieldset>
+        <fieldset>
+          <legend>Payment</legend>
+          <div class="banner">Test mode — the payment gateway isn't connected yet, so nothing is charged. Card details are only format-checked; they are never stored or sent anywhere. Try 4242 4242 4242 4242.</div>
+          <div class="methods" role="radiogroup" aria-label="Payment method">
+            <label><input type="radio" name="method" value="card" checked> Card</label>
+            <label title="Coming with the payment gateway"><input type="radio" name="method" value="ewallet" disabled> E-wallet</label>
+            <label title="Coming with the payment gateway"><input type="radio" name="method" value="bank" disabled> Bank transfer</label>
+          </div>
+          <label><span>Card number</span><input class="f" name="card" autocomplete="off" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="23" required><em class="err"></em></label>
+          <label class="half"><span>Expiry (MM/YY)</span><input class="f" name="exp" autocomplete="off" inputmode="numeric" placeholder="MM/YY" maxlength="5" required><em class="err"></em></label>
+          <label class="half"><span>CVC</span><input class="f" name="cvc" autocomplete="off" inputmode="numeric" placeholder="123" maxlength="4" required><em class="err"></em></label>
+          <label class="check"><input type="checkbox" name="terms" required> I agree to the terms of sale<em class="err"></em></label>
+        </fieldset>
+        <div style="display:flex;gap:10px">
+          <button type="button" class="cta ghost" id="backToCart" style="flex:1">← Cart</button>
+          <button type="submit" class="cta" id="placeOrder" style="flex:2">Place order</button>
+        </div>
+      </form>
+      <aside class="panel sticky" aria-label="Order summary">
+        <h2>Order</h2>
+        <div id="checkoutLines"></div>
+        <div class="rows">
+          <div class="row total"><span>Total</span><span id="checkoutTotal">$0.00</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============ Confirmation ============ -->
+    <section id="view-done" hidden>
+      <div class="done">
+        <div class="ok">✓</div>
+        <h2>Thanks — it's yours</h2>
+        <p class="mono" id="orderMeta"></p>
+      </div>
+      <div class="panel" style="max-width:560px;margin:20px auto 0"><div id="doneLines"></div>
+        <div class="rows"><div class="row total"><span>Paid (test mode)</span><span id="doneTotal"></span></div></div>
+        <p class="note mono" id="doneOffline" style="margin-top:12px"></p>
+      </div>
+      <div class="done" style="padding-top:0"><div class="actions">
+        <a class="cta ghost" href="universe.html">Back to universe</a>
+        <a class="cta" id="listen" href="owned.html">Listen now</a>
+      </div></div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/cart.js"></script>
+<script src="js/offline.js"></script>
+  <script>
+    const $=id=>document.getElementById(id), C=MUCart, money=C.money;
+    const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const toastEl=$('toast');let toastT;
+    function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),2000)}
+    if(document.referrer&&new URL(document.referrer).origin===location.origin&&!/cart\.html/.test(document.referrer)){const a=$('back'),p=new URL(document.referrer);a.href=p.pathname+p.search+p.hash;a.textContent='← '+(/owned/.test(p.pathname)?'Library':/index|\/$/.test(p.pathname)?'App':'Universe')}
+
+    function lineHTML(l,{compact=false,removable=true}={}){
+      return `<div class="line ${compact?'compact':''}"><img class="art ${l.type==='track'?'track':''}" src="${esc(l.art)}" alt="">
+        <div class="name"><b>${esc(l.title)}</b><span class="mono">${esc(l.sub)}</span></div>
+        <span class="price">${money(l.price)}</span>${removable?`<button class="x" data-remove="${l.index}" aria-label="Remove ${esc(l.title)}">✕</button>`:''}</div>`;
+    }
+
+    /* ---------- cart view ---------- */
+    function renderCart(){
+      const ls=C.lines();
+      $('lines').innerHTML=ls.length?ls.map(l=>lineHTML(l)).join(''):'<div class="empty">Your cart is empty.<br>Tap <b>Own</b> on any track or album, or add some below.</div>';
+      $('itemCount').textContent=ls.length+(ls.length===1?' item':' items');
+      $('subtotal').textContent=$('total').textContent=money(C.total());
+      $('toCheckout').disabled=!ls.length;
+      $('toCheckout').textContent=ls.length?`Checkout · ${money(C.total())}`:'Checkout';
+      // Upsell: a track in the cart → offer the whole album when it's a better deal
+      const seen=new Set();
+      $('upsell').innerHTML=ls.filter(l=>l.type==='track'&&!seen.has(l.album)&&seen.add(l.album)).map(l=>{
+        const a=C.album(l.album),n=a.tracks.filter(t=>t.kind!=='own').length;if(n<2)return '';
+        return `<div class="line compact"><img class="art" src="${esc(a.art)}" alt=""><div class="name"><b>Get all of ${esc(a.title)}</b><span class="mono">${n} tracks · save ${money(n*C.TRACK_PRICE-C.albumPrice(a))}</span></div>
+          <button class="add solid" data-album="${esc(a.title)}">+ ${money(C.albumPrice(a))}</button></div>`}).join('');
+      renderBrowse();
+    }
+    function renderBrowse(){
+      const q=$('search').value.trim().toLowerCase();
+      const open=new Set([...document.querySelectorAll('details.album[open]')].map(d=>d.dataset.album));
+      const html=C.albums.map(a=>{
+        const left=a.tracks.filter(t=>t.kind!=='own');if(!left.length)return '';
+        const albumHit=!q||a.title.toLowerCase().includes(q)||a.artist.toLowerCase().includes(q)||a.genre.toLowerCase().includes(q);
+        const tracks=albumHit?left:left.filter(t=>t.name.toLowerCase().includes(q));
+        if(!tracks.length)return '';
+        const inA=C.hasAlbum(a.title);
+        return `<details class="album" data-album="${esc(a.title)}" ${open.has(a.title)||(q&&!albumHit)?'open':''}>
+          <summary><img class="art" src="${esc(a.art)}" alt="" style="width:36px;height:36px"><div class="name"><b>${esc(a.title)}</b><span class="mono">${esc(a.artist)} · ${esc(a.genre)} · ${left.length} to own</span></div>
+            <button class="add" data-album="${esc(a.title)}" ${inA?'disabled':''}>${inA?'In cart':'+ Album '+money(C.albumPrice(a))}</button><span class="chev">▶</span></summary>
+          <div class="tracks">${tracks.map(t=>{const inT=C.hasTrack(a.title,t.name);return `<div class="t-row"><span>${esc(t.name)} <em class="mono" style="font-style:normal">· ${t.kind==='buy'?'Buy only':'Streams'}</em></span>
+            <button class="add" data-album="${esc(a.title)}" data-track="${esc(t.name)}" ${inT?'disabled':''}>${inT?'In cart':'+ '+money(C.TRACK_PRICE)}</button></div>`}).join('')}</div>
+        </details>`}).join('');
+      $('browse').innerHTML=html||'<div class="empty">Nothing left to own here 🎉</div>';
+    }
+    document.addEventListener('click',e=>{
+      const rm=e.target.closest('[data-remove]');
+      if(rm){C.remove(+rm.dataset.remove);toast('Removed from cart');return}
+      const add=e.target.closest('.add');
+      if(add&&!add.disabled){e.preventDefault();const r=C.add(add.dataset.track?{type:'track',album:add.dataset.album,track:add.dataset.track}:{type:'album',album:add.dataset.album});toast(r.msg)}
+    });
+    $('search').addEventListener('input',renderBrowse);
+    C.onChange(()=>{renderCart();renderCheckout()});
+
+    /* ---------- checkout ---------- */
+    function renderCheckout(){
+      const ls=C.lines();
+      $('checkoutLines').innerHTML=ls.map(l=>lineHTML(l,{compact:true,removable:false})).join('');
+      $('checkoutTotal').textContent=money(C.total());
+      $('placeOrder').textContent=`Place order · ${money(C.total())}`;
+    }
+    const form=$('form');
+    form.card.addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,19).replace(/(\d{4})(?=\d)/g,'$1 ')});
+    form.exp.addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d});
+    form.cvc.addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'')});
+    const luhn=n=>{let s=0;[...n].reverse().forEach((c,i)=>{let d=+c;if(i%2){d*=2;if(d>9)d-=9}s+=d});return s%10===0};
+    const rules={
+      email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||'Enter a valid email',
+      name:v=>v.trim().length>1||'Enter your name',
+      country:v=>!!v||'Choose a country',
+      postal:v=>/^[A-Za-z0-9 -]{3,10}$/.test(v.trim())||'Enter a postal code',
+      card:v=>{const n=v.replace(/\s/g,'');return(n.length>=13&&luhn(n))||'Enter a valid card number'},
+      exp:v=>{const m=/^(\d{2})\/(\d{2})$/.exec(v);if(!m||+m[1]<1||+m[1]>12)return 'Use MM/YY';const d=new Date();return(2000+ +m[2])*12+ +m[1]>=d.getFullYear()*12+d.getMonth()+1||'Card has expired'},
+      cvc:v=>/^\d{3,4}$/.test(v)||'3–4 digits',
+      terms:(v,el)=>el.checked||'Please accept the terms',
+    };
+    function validate(){
+      let first=null;
+      for(const [k,rule] of Object.entries(rules)){const el=form.elements[k],r=rule(el.value,el),err=el.closest('label').querySelector('.err');
+        const bad=r!==true;el.setAttribute('aria-invalid',bad);err.textContent=bad?r:'';if(bad&&!first)first=el}
+      if(first)first.focus();
+      return !first;
+    }
+    form.addEventListener('input',e=>{const el=e.target;if(el.getAttribute('aria-invalid')==='true'&&rules[el.name]?.(el.value,el)===true){el.setAttribute('aria-invalid',false);el.closest('label').querySelector('.err').textContent=''}});
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      if(!C.count())return go('cart');
+      if(!validate())return;
+      const btn=$('placeOrder');btn.disabled=true;btn.textContent='Processing…';
+      // Placeholder for the payment gateway call
+      setTimeout(()=>{
+        try{const order=C.checkout({email:form.email.value.trim(),name:form.name.value.trim()});
+          sessionStorage.setItem('mu.lastOrder',JSON.stringify(order));form.reset();go('done');MUOffline.sync()}
+        catch(err){toast(err.message)}
+        finally{btn.disabled=false}
+      },700);
+    });
+    MUOffline.onChange(s=>{const el=$('doneOffline');if(!el)return;
+      el.textContent=!MUOffline.supported?'Lossless FLAC · open over https or localhost to save offline':s.busy?`Saving lossless FLAC for offline · ${s.cached}/${s.total}`:s.total&&s.cached>=s.total?'✓ Saved for offline listening · lossless FLAC':''});
+    $('backToCart').onclick=()=>go('cart');
+    $('toCheckout').onclick=()=>go('checkout');
+
+    /* ---------- confirmation ---------- */
+    function renderDone(){
+      let o;try{o=JSON.parse(sessionStorage.getItem('mu.lastOrder'))}catch{}
+      if(!o)return go('cart');
+      $('orderMeta').textContent=`Order ${o.id} · receipt to ${o.email}`;
+      $('doneLines').innerHTML=o.lines.map(l=>lineHTML(l,{compact:true,removable:false})).join('');
+      $('doneTotal').textContent=money(o.total);
+      const first=o.lines[0];$('listen').href='owned.html?'+new URLSearchParams(first.type==='track'?{album:first.album,track:first.track}:{album:first.album});
+    }
+
+    /* ---------- routing ---------- */
+    const TITLES={cart:['Music Universe','Cart'],checkout:['Secure checkout','Checkout'],done:['Order complete','Confirmed']};
+    function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
+    function route(){
+      let v=location.hash.slice(1)||'cart';if(!TITLES[v])v='cart';
+      if(v==='checkout'&&!C.count()){v='cart';history.replaceState(null,'','#cart')}
+      for(const k in TITLES)$('view-'+k).hidden=k!==v;
+      [$('eyebrow').textContent,$('title').textContent]=TITLES[v];
+      document.title=TITLES[v][1]+' · Music Universe';
+      const order=['cart','checkout','done'];document.querySelectorAll('[data-step]').forEach(s=>s.classList.toggle('on',order.indexOf(s.dataset.step)<=order.indexOf(v)));
+      if(v==='cart')renderCart();else if(v==='checkout')renderCheckout();else renderDone();
+      scrollTo(0,0);
+    }
+    addEventListener('hashchange',route);
+    route();
+  </script>
+</body>
+</html>

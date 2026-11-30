@@ -20,6 +20,11 @@ canvas.drag{cursor:grabbing}
 header{position:fixed;top:calc(18px + env(safe-area-inset-top));left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 header h1{font-size:24px;font-weight:700;letter-spacing:-.6px}
 .pill{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:#ffffff0f;border:1px solid #ffffff1f;color:#fff;pointer-events:auto}
+.hdr-r{display:flex;gap:8px}
+.cart-pill{text-decoration:none;font:500 10px "Geist Mono";letter-spacing:.06em}
+.cart-pill svg{width:14px;height:14px}
+.cart-pill b{min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#FF6A3D;color:#fff;font:600 10px Geist;display:grid;place-items:center}
+.cart-pill b:empty{display:none}
 .dot{width:6px;height:6px;border-radius:50%;background:#FF6A3D;box-shadow:0 0 8px #FF6A3D}
 #chips{position:fixed;top:calc(82px + env(safe-area-inset-top));left:0;right:0;display:flex;gap:8px;padding:0 20px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain;cursor:grab;
  -webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 28px),transparent)}
@@ -50,7 +55,7 @@ body.deep #legend{justify-content:flex-start;left:20px;bottom:calc(104px + env(s
 #app{color:#fff;text-decoration:none;pointer-events:auto}
 </style></head><body>
 <canvas id="c"></canvas>
-<header><div><div class="mono" id="kicker">YOUR UNIVERSE</div><h1 id="h1">Explore</h1></div><a class="pill mono" id="app" href="index.html" title="Back to the app"><span class="dot"></span><span id="quota">6H 18M LEFT</span></a></header>
+<header><div><div class="mono" id="kicker">YOUR UNIVERSE</div><h1 id="h1">Explore</h1></div><div class="hdr-r"><a class="pill mono" id="app" href="index.html" title="Back to the app"><span class="dot"></span><span id="quota">6H 18M LEFT</span></a><a class="pill cart-pill" href="cart.html" aria-label="Cart" title="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b id="cartCount"></b></a></div></header>
 <div id="chips"></div>
 <button id="back">← BACK</button>
 <div id="hint" class="mono"></div>
@@ -58,6 +63,8 @@ body.deep #legend{justify-content:flex-start;left:20px;bottom:calc(104px + env(s
 <div id="player"><img id="pimg" alt=""><div class="t"><b id="pname">Undertow</b><span class="mono" id="psub" style="color:#FF6A3D">STREAMING · USES TIME</span></div><button id="own">OWN $1.29</button><button id="pp" aria-label="Play / pause"><svg viewBox="0 0 24 24" fill="#05060A" id="ppi"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></div>
 <div id="toast"></div>
 <script src="js/catalog.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/offline.js"></script>
 <script>
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,DPR;
 function rs(){DPR=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}rs();addEventListener('resize',rs);
@@ -79,55 +86,61 @@ const GENRES=[
  {n:'Post-Rock',   R:810, ph:5.2, w:.015, inc:.12}];   // same w for all so galaxies never drift into each other
 GENRES.forEach(G=>G.c=[0,0,0]);
 const ALB=[
- {n:'Low Tide Hours',a:'Mira Calloway',g:0,img:IMG(0),r:50},
- {n:'Saltwater Blue',a:'Mira Calloway',g:0,img:IMG(1),r:38},
- {n:'Quiet Rooms',a:'Halden',g:0,img:IMG(4),r:32},
- {n:'Undercurrent',a:'Oslo Rooms',g:0,g2:2,img:IMG(5),r:32},
- {n:'Glass Coast',a:'Mira Calloway',g:1,g2:0,img:IMG(3),r:42},
- {n:'Field Notes',a:'June Archer',g:1,img:IMG(4),r:38},
- {n:'Harbour Songs',a:'June Archer',g:1,img:IMG(1),r:32},
- {n:'Night Ferry',a:'Oslo Rooms',g:2,img:IMG(5),r:44},
- {n:'Neon Shoals',a:'Vektor',g:2,img:IMG(2),r:36},
- {n:'Static Bloom',a:'Vektor',g:2,img:IMG(3),r:32},
- {n:'Blue Hour Trio',a:'Ines Moreau',g:3,img:IMG(4),r:40},
- {n:'Smoke Rings',a:'Ines Moreau',g:3,img:IMG(1),r:34},
- {n:'Long Horizon',a:'Tremor Lines',g:4,g2:0,img:IMG(0),r:42},
- {n:'Northern Wires',a:'Tremor Lines',g:4,img:IMG(3),r:36},
- {n:'Glacier Static',a:'Halden',g:4,img:IMG(5),r:32},
- {n:'Fog Index',a:'Halden',g:0,img:IMG(2),r:28},
- {n:'Still Water Radio',a:'Mira Calloway',g:0,img:IMG(3),r:30},
- {n:'Soft Machines',a:'Lumen Hall',g:0,g2:2,img:IMG(1),r:28},
- {n:'Pine & Ember',a:'June Archer',g:1,img:IMG(0),r:34},
- {n:'Wild Orchard',a:'The Lantern Club',g:1,img:IMG(5),r:30},
- {n:'Kitchen Light',a:'Rosa Vane',g:1,img:IMG(2),r:28},
- {n:'Pulse Garden',a:'Vektor',g:2,img:IMG(4),r:34},
- {n:'Chrome Tides',a:'Nova Drift',g:2,img:IMG(0),r:30},
- {n:'Afterhours Grid',a:'Oslo Rooms',g:2,img:IMG(1),r:28},
- {n:'Velvet Corner',a:'Ines Moreau',g:3,img:IMG(2),r:34},
- {n:'After the Last Set',a:'The Moreau Quartet',g:3,img:IMG(5),r:30},
- {n:'Brass Weather',a:'Theo Lindqvist',g:3,g2:1,img:IMG(0),r:30},
- {n:'Signal Fires',a:'Tremor Lines',g:4,img:IMG(1),r:34},
- {n:'Coastline Collapse',a:'Echo Cartography',g:4,img:IMG(4),r:30},
- {n:'We Were Satellites',a:'Halden',g:4,g2:2,img:IMG(2),r:28},
- {n:'Paper Sun',a:'Halden',g:-1,sun:true,img:IMG(2),r:92}];   // ☀ album of the month (keep last)
+ {n:'Low Tide Hours',a:'Mira Calloway',g:0,img:IMG(0),r:50,s:18400},
+ {n:'Saltwater Blue',a:'Mira Calloway',g:0,img:IMG(1),r:38,s:9100},
+ {n:'Quiet Rooms',a:'Halden',g:0,img:IMG(4),r:32,s:6200},
+ {n:'Undercurrent',a:'Oslo Rooms',g:0,g2:2,img:IMG(5),r:32,s:4800},
+ {n:'Glass Coast',a:'Mira Calloway',g:1,g2:0,img:IMG(3),r:42,s:15200},
+ {n:'Field Notes',a:'June Archer',g:1,img:IMG(4),r:38,s:11700},
+ {n:'Harbour Songs',a:'June Archer',g:1,img:IMG(1),r:32,s:5400},
+ {n:'Night Ferry',a:'Oslo Rooms',g:2,img:IMG(5),r:44,s:21300},
+ {n:'Neon Shoals',a:'Vektor',g:2,img:IMG(2),r:36,s:12900},
+ {n:'Static Bloom',a:'Vektor',g:2,img:IMG(3),r:32,s:7300},
+ {n:'Blue Hour Trio',a:'Ines Moreau',g:3,img:IMG(4),r:40,s:9800},
+ {n:'Smoke Rings',a:'Ines Moreau',g:3,img:IMG(1),r:34,s:8600},
+ {n:'Long Horizon',a:'Tremor Lines',g:4,g2:0,img:IMG(0),r:42,s:12600},
+ {n:'Northern Wires',a:'Tremor Lines',g:4,img:IMG(3),r:36,s:10400},
+ {n:'Glacier Static',a:'Halden',g:4,img:IMG(5),r:32,s:6900},
+ {n:'Fog Index',a:'Halden',g:0,img:IMG(2),r:28,s:3900},
+ {n:'Still Water Radio',a:'Mira Calloway',g:0,img:IMG(3),r:30,s:5100},
+ {n:'Soft Machines',a:'Lumen Hall',g:0,g2:2,img:IMG(1),r:28,s:2700},
+ {n:'Pine & Ember',a:'June Archer',g:1,img:IMG(0),r:34,s:8300},
+ {n:'Wild Orchard',a:'The Lantern Club',g:1,img:IMG(5),r:30,s:4400},
+ {n:'Kitchen Light',a:'Rosa Vane',g:1,img:IMG(2),r:28,s:3100},
+ {n:'Pulse Garden',a:'Vektor',g:2,img:IMG(4),r:34,s:9600},
+ {n:'Chrome Tides',a:'Nova Drift',g:2,img:IMG(0),r:30,s:5700},
+ {n:'Afterhours Grid',a:'Oslo Rooms',g:2,img:IMG(1),r:28,s:3600},
+ {n:'Velvet Corner',a:'Ines Moreau',g:3,img:IMG(2),r:34,s:7400},
+ {n:'After the Last Set',a:'The Moreau Quartet',g:3,img:IMG(5),r:30,s:4200},
+ {n:'Brass Weather',a:'Theo Lindqvist',g:3,g2:1,img:IMG(0),r:30,s:3300},
+ {n:'Signal Fires',a:'Tremor Lines',g:4,img:IMG(1),r:34,s:8800},
+ {n:'Coastline Collapse',a:'Echo Cartography',g:4,img:IMG(4),r:30,s:4600},
+ {n:'We Were Satellites',a:'Halden',g:4,g2:2,img:IMG(2),r:28,s:3400},
+ {n:'Paper Sun',a:'Halden',g:-1,sun:true,img:IMG(2),r:92,s:26500}];   // ☀ album of the month (keep last)
 const SUN=ALB.length-1;ALB[SUN].p=[0,0,0];
 const BRIDGES=[[0,1],[0,2],[0,4],[1,3],[2,4]];  // related genres (faint long lines)
 
-/* layout: each genre's albums sit on a ring around their (moving) galaxy core */
-GENRES.forEach((g,gi)=>{const m=ALB.filter(a=>a.g===gi);g.albums=m.map(a=>ALB.indexOf(a));
- m.forEach((a,k)=>{const n=m.length,th=k/n*Math.PI*2+gi*.7,R=n<3?120:110+n*14+(k%2)*20;
-  a.o=[R*Math.cos(th),((k%3)-1)*34,R*Math.sin(th)*.75]})});
+/* Each genre's most-bought album is that galaxy's sun (s = mock sales + purchases made on this device) */
+{const bought={};try{for(const o of JSON.parse(localStorage.getItem('mu.orders')||'[]'))for(const l of o.lines)
+  bought[l.album]=(bought[l.album]||0)+(l.type==='album'?(MU_CATALOG.albums.find(a=>a.title===l.album)?.tracks.length||1):1)}catch{}
+ ALB.forEach(a=>a.sold=a.s+(bought[a.n]||0))}
+/* layout: the other albums of the genre orbit its sun, best sellers closest (and fastest, Kepler-style) */
+GENRES.forEach((g,gi)=>{const m=ALB.filter(a=>a.g===gi).sort((a,b)=>b.sold-a.sold);g.albums=m.map(a=>ALB.indexOf(a));
+ g.star=g.albums[0];const st=m[0];st.gs=true;st.r=Math.max(st.r,56);
+ m.slice(1).forEach((a,k)=>{a.R=150+k*26;a.th=k*2.4+gi*.7;a.w=.03*Math.pow(150/a.R,1.5);a.ti=((k%3)-1)*.12})});
+function orbitPt(G,a,ang){return[G.c[0]+Math.cos(ang)*a.R,G.c[1]+Math.sin(ang)*a.R*a.ti,G.c[2]+Math.sin(ang)*a.R]}
 function updateOrbits(t){GENRES.forEach(G=>{const a=G.ph+t*G.w;G.c=[Math.cos(a)*G.R,Math.sin(a)*G.R*Math.sin(G.inc),Math.sin(a)*G.R*Math.cos(G.inc)]});
- ALB.forEach(a=>{if(!a.sun){const c=GENRES[a.g].c;a.p=[c[0]+a.o[0],c[1]+a.o[1],c[2]+a.o[2]]}})}
+ ALB.forEach(a=>{if(a.sun)return;const G=GENRES[a.g];a.p=a.gs?G.c.slice():orbitPt(G,a,a.th+t*a.w)})}
 updateOrbits(0);
 ALB.forEach((al,i)=>{al.img_=new Image();al.img_.src=al.img;const src=MU_CATALOG.albums[i].tracks;
- al.tr=src.map((t,k)=>({n:t.name,k:t.kind,dur:t.dur,src:t.src,ph:k/src.length*Math.PI*2}));al.tilt=.35+i*.17;al.spin=.12+(i%3)*.05});
+ al.tr=src.map((t,k)=>({n:t.name,k:t.kind,dur:t.dur,src:t.src,flac:t.flac,ph:k/src.length*Math.PI*2}));al.tilt=.35+i*.17;al.spin=.12+(i%3)*.05});
 
 let now={al:0,t:1};
 const stars=[];for(let i=0;i<320;i++){const u=Math.random()*2-1,t=Math.random()*Math.PI*2,r=1400+Math.random()*800;stars.push([Math.sqrt(1-u*u)*Math.cos(t)*r,u*r,Math.sqrt(1-u*u)*Math.sin(t)*r,Math.random()])}
-const DIST_ALL=1950,DIST_GENRE=820,DIST_ALBUM=560,ORBIT_SPEED=3;
+const DIST_ALL=1950,DIST_GENRE=1000,DIST_ALBUM=560,ORBIT_SPEED=3;
 let yaw=.3,pitch=-.68,vy=.0015,vp=0,dist=DIST_ALL,tdist=DIST_ALL,focus=[0,0,0],tfocus=[0,0,0],time=0,playing=true,quota=6*3600+18*60,spinOff=0,tpitch=null;
 let fGenre=-1,focused=-1;  // level: 0 universe, 1 genre, 2 album
+let popMode=false,popK=0;  // 'Popular' view: songs re-arranged by plays (popK animates the transition)
 const level=()=>focused>=0?2:fGenre>=0?1:0;
 const HOME=[0,0,0];
 
@@ -142,14 +155,14 @@ const inGenre=(ai,gi)=>ALB[ai].g===gi||ALB[ai].g2===gi;
 let hits=[];
 function draw(){if(focused<0)time+=1/60;updateOrbits(time*ORBIT_SPEED);ctx.clearRect(0,0,W,H);const L=level();
  const g=ctx.createRadialGradient(W/2,H*.5,0,W/2,H*.5,Math.max(W,H)*.8);g.addColorStop(0,'#12141C');g.addColorStop(.6,'#05060A');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- for(const s of stars){const p=proj(s);if(!p)continue;ctx.globalAlpha=(.15+s[3]*.5)*Math.min(1,p.s*5);ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,s[3]>.85?2:1,s[3]>.85?2:1)}ctx.globalAlpha=1;
- hits=[];const items=[];ctx.lineWidth=1;
+ drawStars(1);popK+=((popMode?1:0)-popK)*.06;if(Math.abs((popMode?1:0)-popK)<.003)popK=popMode?1:0;
+ hits=[];const items=[];ctx.lineWidth=1;if(popK<1){
  /* orbit paths of each galaxy around the sun + faint gravity lines */
  const sunP=proj(ALB[SUN].p);
  GENRES.forEach((G,gi)=>{const on=fGenre<0||fGenre===gi;ctx.strokeStyle=`rgba(255,255,255,${on?(L===0?.09:.06):.025})`;ctx.beginPath();let first=true;
   for(let k=0;k<=96;k++){const a=k/96*Math.PI*2;const p=proj([Math.cos(a)*G.R,Math.sin(a)*G.R*Math.sin(G.inc),Math.sin(a)*G.R*Math.cos(G.inc)]);if(!p){first=true;continue}first?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);first=false}ctx.stroke()});
  if(sunP)GENRES.forEach(G=>{const p=proj(G.c);if(p&&L===0)line(sunP,p,.06,[1,5])});
- if(sunP)items.push({z:sunP.z,f:()=>drawSun(ALB[SUN],sunP)});
+ if(sunP)items.push({z:sunP.z,f:()=>drawSun(ALB[SUN],sunP,SUN,fGenre>=0||(focused>=0&&focused!==SUN))});
  /* nebula glow per genre */
  GENRES.forEach((G,gi)=>{const p=proj(G.c);if(!p)return;G.pp=p;const on=fGenre<0||fGenre===gi;const R=260*p.s;
   const n=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,R);n.addColorStop(0,`rgba(255,255,255,${on?.07:.02})`);n.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=n;ctx.beginPath();ctx.arc(p.x,p.y,R,0,7);ctx.fill()});
@@ -158,41 +171,101 @@ function draw(){if(focused<0)time+=1/60;updateOrbits(time*ORBIT_SPEED);ctx.clear
  /* genre constellations: core -> each member album, plus ring through members */
  GENRES.forEach((G,gi)=>{const core=G.pp;if(!core)return;const on=fGenre<0||fGenre===gi;const a=focused>=0?(inGenre(focused,gi)?.14:.03):on?.26:.05;
   const mem=ALB.map((x,i)=>i).filter(i=>inGenre(i,gi));
-  mem.forEach(i=>{const p=proj(ALB[i].p);if(p)line(core,p,ALB[i].g===gi?a:a*.6,ALB[i].g===gi?null:[4,4])});
-  const ring=G.albums.map(i=>proj(ALB[i].p));for(let k=0;k<ring.length&&ring.length>2;k++){const p=ring[k],q=ring[(k+1)%ring.length];if(p&&q)line(p,q,a*.6)}
-  ctx.fillStyle=`rgba(255,255,255,${on?.8:.25})`;ctx.beginPath();ctx.arc(core.x,core.y,Math.max(1.5,3*core.s),0,7);ctx.fill();
+  /* orbit path of each member around the genre sun; albums that also belong here (2nd genre) get a dashed link */
+  ctx.strokeStyle=`rgba(255,255,255,${a*.45})`;
+  G.albums.slice(1).forEach(i=>{const al=ALB[i];ctx.beginPath();let first=true;
+   for(let k=0;k<=64;k++){const q=proj(orbitPt(G,al,k/64*Math.PI*2));if(!q){first=true;continue}first?ctx.moveTo(q.x,q.y):ctx.lineTo(q.x,q.y);first=false}ctx.stroke()});
+  mem.forEach(i=>{if(ALB[i].g===gi)return;const p=proj(ALB[i].p);if(p)line(core,p,a*.6,[4,4])});
   items.push({z:core.z-400,f:()=>drawGenreLabel(G,gi,core,on)})});
  /* planets + tracks */
  ALB.forEach((al,i)=>{
   if(al.sun){const pc=proj(al.p);if(pc&&focused===SUN)al.tr.forEach((tr,ti)=>{const pp=proj(trackPos(al,i,time,ti));if(!pp)return;line(pc,pp,.18,[3,4]);items.push({z:pp.z,f:()=>drawTrack(al,i,tr,ti,pp)})});return}
   const pc=proj(al.p);if(!pc)return;
   const dim=(fGenre>=0&&!inGenre(i,fGenre))||(focused>=0&&focused!==i);
-  items.push({z:pc.z,f:()=>drawPlanet(al,pc,dim,i,L)});
+  items.push({z:pc.z,f:()=>al.gs?drawSun(al,pc,i,dim):drawPlanet(al,pc,dim,i,L)});
   const showT=(L===1&&ALB[i].g===fGenre)||focused===i||(L===0&&now.al===i);
   if(!showT)return;
   al.tr.forEach((tr,ti)=>{const pp=proj(trackPos(al,i,time,ti));if(!pp)return;
    if(L>0){line(pc,pp,focused===i?.18:.08,[3,4])}
    if(L===0&&!(now.t===ti))return;
    items.push({z:pp.z,f:()=>drawTrack(al,i,tr,ti,pp)})})});
- items.sort((a,b)=>b.z-a.z).forEach(it=>it.f());
+ items.sort((a,b)=>b.z-a.z).forEach(it=>it.f())}
+ if(popK>0)drawPopular();
  requestAnimationFrame(draw)}
+function drawStars(k){for(const s of stars){const p=proj(s);if(!p)continue;ctx.globalAlpha=(.15+s[3]*.5)*Math.min(1,p.s*5)*k;ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,s[3]>.85?2:1,s[3]>.85?2:1)}ctx.globalAlpha=1}
+
+/* ---------- Popular: every song ranked by plays (mock plays + plays on this device).
+   #1 sits in the centre, then rings of 6, 12, 18… songs; the outer rings hold the least played and are linked by lines ---------- */
+let POP=[],POP_RINGS=1,POP_OUTER=1;
+const ringStart=k=>1+3*k*(k-1),ringR=k=>120+k*85,ringTilt=k=>((k%3)-1)*.08;
+const PLAYS_KEY='mu.plays';
+function computePop(){let local={};try{local=JSON.parse(localStorage.getItem(PLAYS_KEY)||'{}')}catch{}
+ POP=[];ALB.forEach((al,i)=>al.tr.forEach((tr,ti)=>{const h=((i*73+ti*151+17)%97)/97;
+  POP.push({al:i,ti,plays:Math.round(al.sold*(3+h*22)*(1-ti*.04))+(local[al.n+'\u241f'+tr.n]||0)})}));
+ POP.sort((a,b)=>b.plays-a.plays);POP_RINGS=1;while(ringStart(POP_RINGS+1)<POP.length)POP_RINGS++;POP_OUTER=Math.max(2,POP_RINGS-2)}
+function countPlay(al,tr){try{const m=JSON.parse(localStorage.getItem(PLAYS_KEY)||'{}'),k=al.n+'\u241f'+tr.n;m[k]=(m[k]||0)+1;localStorage.setItem(PLAYS_KEY,JSON.stringify(m))}catch{}}
+function popSlot(r,t){if(r===0)return[0,0,0];let k=1;while(ringStart(k+1)<=r)k++;
+ const cap=Math.min(6*k,POP.length-ringStart(k)),a=(r-ringStart(k))/cap*Math.PI*2+k*.6+t*.05/k,R=ringR(k);
+ return[Math.cos(a)*R,Math.sin(a)*R*ringTilt(k),Math.sin(a)*R]}
+const popDist=()=>Math.min(2600,Math.max(1050,560*ringR(8)/(Math.min(W,H*1.3)*.45)));
+const fmtN=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':fmtK(n);
+function drawPopular(){const e=popK*popK*(3-2*popK),t=time*ORBIT_SPEED;
+ ctx.fillStyle=`rgba(5,6,10,${popK*.94})`;ctx.fillRect(0,0,W,H);drawStars(popK);
+ hits=[];const items=[];ctx.lineWidth=1;
+ for(let k=1;k<=POP_RINGS;k++){const R=ringR(k);ctx.strokeStyle=`rgba(255,255,255,${.05*e})`;ctx.beginPath();let f=true;
+  for(let n=0;n<=96;n++){const a=n/96*Math.PI*2,q=proj([Math.cos(a)*R,Math.sin(a)*R*ringTilt(k),Math.sin(a)*R]);if(!q){f=true;continue}f?ctx.moveTo(q.x,q.y):ctx.lineTo(q.x,q.y);f=false}ctx.stroke()}
+ const P=POP.map((s,r)=>{const from=trackPos(ALB[s.al],s.al,time,s.ti),to=popSlot(r,t);return proj(from.map((v,i)=>v+(to[i]-v)*e))});
+ /* constellation lines through the less played songs on the outer orbits */
+ ctx.strokeStyle=`rgba(255,255,255,${.2*e})`;
+ for(let k=POP_OUTER;k<=POP_RINGS;k++){const st=ringStart(k),en=Math.min(POP.length,st+6*k),full=en-st===6*k;ctx.beginPath();let f=true;
+  for(let r=st;r<=(full?en:en-1);r++){const q=P[r<en?r:st];if(!q){f=true;continue}f?ctx.moveTo(q.x,q.y):ctx.lineTo(q.x,q.y);f=false}ctx.stroke()}
+ popLabel=null;{const c=P[0];popBox=c&&{x:c.x,y:c.y-Math.max(62*c.s,ringR(1)*c.s*.45)-14}}
+ POP.forEach((s,r)=>{const q=P[r];if(q)items.push({z:q.z,f:()=>drawPopSong(s,r,q)})});
+ items.sort((a,b)=>b.z-a.z).forEach(it=>it.f());popLabel?.()}
+let popLabel=null,popBox=null;
+function drawPopSong(s,r,p){const al=ALB[s.al],tr=al.tr[s.ti],isNow=now.al===s.al&&now.t===s.ti;
+ const R=r===0?62:r<7?22:r<19?13:7,rad=Math.max(2,R*p.s);
+ ctx.save();ctx.globalAlpha=Math.min(1,.35+p.s*1.6)*popK;
+ if(R>=13){if(r===0){const g=ctx.createRadialGradient(p.x,p.y,rad*.6,p.x,p.y,rad*2.4);g.addColorStop(0,'rgba(255,214,140,.45)');g.addColorStop(1,'rgba(255,186,90,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,rad*2.4,0,7);ctx.fill()}
+  ctx.shadowColor=isNow?OR:r===0?'rgba(255,200,110,.85)':'rgba(255,255,255,.2)';ctx.shadowBlur=rad*.9;ctx.beginPath();ctx.arc(p.x,p.y,rad,0,7);ctx.fillStyle='#1A1C24';ctx.fill();ctx.shadowBlur=0;
+  ctx.save();ctx.clip();if(al.img_.complete&&al.img_.naturalWidth)ctx.drawImage(al.img_,p.x-rad,p.y-rad,rad*2,rad*2);
+  const sh=ctx.createRadialGradient(p.x-rad*.3,p.y-rad*.4,0,p.x,p.y,rad*1.05);sh.addColorStop(0,'rgba(255,255,255,.22)');sh.addColorStop(.45,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,0,.7)');ctx.fillStyle=sh;ctx.fillRect(p.x-rad,p.y-rad,rad*2,rad*2);ctx.restore();
+  if(isNow){ctx.strokeStyle=OR;ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,rad+3,0,7);ctx.stroke()}}
+ else if(isNow){ctx.shadowColor=OR;ctx.shadowBlur=14;ctx.fillStyle=OR;ctx.beginPath();ctx.arc(p.x,p.y,rad+1.5,0,7);ctx.fill()}
+ else if(tr.k==='own'){ctx.shadowColor='#fff';ctx.shadowBlur=8;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,rad,0,7);ctx.fill()}
+ else{ctx.strokeStyle='#fff';ctx.lineWidth=1.2;if(tr.k==='buy'){ctx.setLineDash([2,2]);ctx.globalAlpha*=.7}ctx.beginPath();ctx.arc(p.x,p.y,rad,0,7);ctx.stroke()}
+ ctx.restore();
+ if(popK>.9){ctx.textAlign='center';
+  if(r===0)popLabel=()=>{const y=p.y-Math.max(rad,ringR(1)*p.s*.45)-14;  // above the first ring, drawn on top of everything
+   ctx.save();ctx.shadowColor='#05060A';ctx.shadowBlur=8;ctx.textAlign='center';
+   ctx.font='600 9px "Geist Mono"';ctx.fillStyle='#FFC46B';ctx.fillText(`♛ MOST PLAYED · ${fmtN(s.plays)} PLAYS`,p.x,y-31);
+   ctx.font='700 15px Geist';ctx.fillStyle='#fff';ctx.fillText(tr.n,p.x,y-13);ctx.font='500 9px "Geist Mono"';ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillText((al.n+' · '+al.a).toUpperCase(),p.x,y);ctx.restore()}
+  else if((r<7||isNow||(r<19&&p.s>.6))&&!(popBox&&Math.abs(p.x-popBox.x)<95&&p.y+rad+24>popBox.y-44&&p.y+rad<popBox.y+6)){ctx.font='600 10px Geist';ctx.fillStyle=isNow?OR:'#fff';ctx.fillText(tr.n,p.x,p.y+rad+13);
+   ctx.font='500 8px "Geist Mono"';ctx.fillStyle='rgba(255,255,255,.45)';ctx.fillText(`#${r+1} · ${fmtN(s.plays)}`,p.x,p.y+rad+24)}}
+ hits.push({type:'song',i:s.al,ti:s.ti,x:p.x,y:p.y,r:Math.max(12,rad+4)})}
 const L0=()=>level()===0;
-function drawGenreLabel(G,gi,p,on){if(focused>=0)return;const big=L0();ctx.textAlign='center';
+function drawGenreLabel(G,gi,p,on){if(focused>=0||fGenre===gi)return;const big=L0();ctx.textAlign='center';
  const y=p.y-(big?120:210)*p.s-6;ctx.globalAlpha=on?1:.35;
  ctx.font=`600 ${big?12:11}px "Geist Mono"`;ctx.fillStyle='#fff';ctx.fillText(G.n.toUpperCase(),p.x,y);
  ctx.font='500 9px "Geist Mono"';ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillText(`${ALB.filter((a,i)=>inGenre(i,gi)).length} ALBUMS`,p.x,y+13);ctx.globalAlpha=1;
  if(big)hits.push({type:'genre',i:gi,x:p.x,y:y+2,r:44})}
-function drawSun(al,p){const dim=(fGenre>=0)||(focused>=0&&focused!==SUN);const r=al.r*p.s,pulse=1+Math.sin(time*1.6)*.04;
- ctx.save();ctx.globalAlpha=dim?.35:1;
- const c=ctx.createRadialGradient(p.x,p.y,r*.6,p.x,p.y,r*3.2*pulse);c.addColorStop(0,'rgba(255,170,90,.55)');c.addColorStop(.35,'rgba(255,106,61,.18)');c.addColorStop(1,'rgba(255,106,61,0)');
- ctx.fillStyle=c;ctx.beginPath();ctx.arc(p.x,p.y,r*3.2*pulse,0,7);ctx.fill();
- ctx.strokeStyle='rgba(255,190,130,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,r*1.22*pulse,0,7);ctx.stroke();
- ctx.shadowColor='rgba(255,150,80,.9)';ctx.shadowBlur=r*.9;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fillStyle='#FF8A4C';ctx.fill();ctx.shadowBlur=0;ctx.clip();
+/* main = album of the month (orange); genre suns = best seller of each galaxy (golden, smaller corona) */
+const SUN_STYLE={main:{glow:3.2,c0:'rgba(255,170,90,.55)',c1:'rgba(255,106,61,.18)',c2:'rgba(255,106,61,0)',ring:'rgba(255,190,130,.25)',sh:'rgba(255,150,80,.9)',core:'#FF8A4C',w0:'rgba(255,230,190,.35)',w1:'rgba(255,140,70,.15)',w2:'rgba(150,40,10,.65)'},
+ genre:{glow:2.3,c0:'rgba(255,214,140,.45)',c1:'rgba(255,186,90,.14)',c2:'rgba(255,186,90,0)',ring:'rgba(255,220,160,.22)',sh:'rgba(255,200,110,.85)',core:'#FFC46B',w0:'rgba(255,245,215,.32)',w1:'rgba(255,190,100,.12)',w2:'rgba(130,70,10,.6)'}};
+function drawSun(al,p,i,dim){const S=al.sun?SUN_STYLE.main:SUN_STYLE.genre,r=Math.max(3,al.r*p.s),pulse=1+Math.sin(time*1.6+i)*.04;
+ ctx.save();ctx.globalAlpha=al.sun?(dim?.35:1):(dim?.25:1);
+ const c=ctx.createRadialGradient(p.x,p.y,r*.6,p.x,p.y,r*S.glow*pulse);c.addColorStop(0,S.c0);c.addColorStop(.35,S.c1);c.addColorStop(1,S.c2);
+ ctx.fillStyle=c;ctx.beginPath();ctx.arc(p.x,p.y,r*S.glow*pulse,0,7);ctx.fill();
+ ctx.strokeStyle=S.ring;ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,r*1.22*pulse,0,7);ctx.stroke();
+ ctx.shadowColor=i===now.al?'rgba(255,106,61,.9)':S.sh;ctx.shadowBlur=r*.9;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fillStyle=S.core;ctx.fill();ctx.shadowBlur=0;ctx.clip();
  if(al.img_.complete&&al.img_.naturalWidth)ctx.drawImage(al.img_,p.x-r*1.5,p.y-r*1.5,r*3,r*3);
- const w=ctx.createRadialGradient(p.x-r*.25,p.y-r*.3,0,p.x,p.y,r);w.addColorStop(0,'rgba(255,230,190,.35)');w.addColorStop(.55,'rgba(255,140,70,.15)');w.addColorStop(1,'rgba(150,40,10,.65)');ctx.fillStyle=w;ctx.fillRect(p.x-r,p.y-r,r*2,r*2);ctx.restore();
- if(!dim&&focused<0){ctx.textAlign='center';ctx.font='600 9px "Geist Mono"';ctx.fillStyle=OR;ctx.fillText('☀ ALBUM OF THE MONTH',p.x,p.y-r-40);
-  ctx.font='700 15px Geist';ctx.fillStyle='#fff';ctx.fillText(al.n,p.x,p.y-r-22);ctx.font='500 9px "Geist Mono"';ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillText(al.a.toUpperCase(),p.x,p.y-r-9)}
- if(!dim||focused===SUN)hits.push({type:'album',i:SUN,x:p.x,y:p.y,r:Math.max(24,r)})}
+ const w=ctx.createRadialGradient(p.x-r*.25,p.y-r*.3,0,p.x,p.y,r);w.addColorStop(0,S.w0);w.addColorStop(.55,S.w1);w.addColorStop(1,S.w2);ctx.fillStyle=w;ctx.fillRect(p.x-r,p.y-r,r*2,r*2);ctx.restore();
+ const label=(k,col)=>{ctx.textAlign='center';ctx.font='600 9px "Geist Mono"';ctx.fillStyle=col;ctx.fillText(k,p.x,p.y-r-40);
+  ctx.font='700 15px Geist';ctx.fillStyle='#fff';ctx.fillText(al.n,p.x,p.y-r-22);ctx.font='500 9px "Geist Mono"';ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillText(al.a.toUpperCase(),p.x,p.y-r-9)};
+ if(al.sun){if(!dim&&focused<0)label('☀ ALBUM OF THE MONTH',OR)}
+ else if(!dim&&focused<0&&fGenre===al.g)label(`★ BEST SELLER · ${fmtK(al.sold)} SOLD`,'#FFC46B');
+ if(al.sun?(!dim||focused===i):!dim)hits.push({type:'album',i,x:p.x,y:p.y,r:Math.max(al.sun?24:16,r)})}
+const fmtK=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'K':String(n);
 function drawPlanet(al,p,dim,i,L){const r=Math.max(2,al.r*p.s);ctx.save();ctx.globalAlpha=dim?.18:Math.min(1,.4+p.s*1.6);
  ctx.shadowColor=i===now.al?'rgba(255,106,61,.4)':'rgba(255,255,255,.18)';ctx.shadowBlur=r*.8;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fillStyle='#1A1C24';ctx.fill();ctx.shadowBlur=0;
  ctx.clip();if(al.img_.complete&&al.img_.naturalWidth)ctx.drawImage(al.img_,p.x-r,p.y-r,r*2,r*2);
@@ -210,19 +283,22 @@ function drawTrack(al,i,tr,ti,p){const isNow=now.al===i&&now.t===ti;const s=Math
 
 /* ---------- navigation ---------- */
 function setUI(){const L=level();
- $('kicker').textContent=L===0?'YOUR UNIVERSE':L===1?'GENRE GALAXY':focused===SUN?'☀ ALBUM OF THE MONTH · '+ALB[SUN].a.toUpperCase():GENRES[ALB[focused].g].n.toUpperCase()+' · '+ALB[focused].a.toUpperCase();
+ document.querySelectorAll('.chip').forEach(c=>{const on=popMode?c.dataset.g==='pop':+c.dataset.g===fGenre;c.classList.toggle('on',on);if(on)chips.scrollTo({left:c.offsetLeft-(chips.clientWidth-c.offsetWidth)/2,behavior:'smooth'})});
+ if(popMode){$('kicker').textContent=`MOST PLAYED · ${POP.length} SONGS`;$('h1').textContent='Popular';$('back').style.display='flex';$('back').textContent='← ALL GENRES';
+  document.body.classList.add('deep');$('hint').textContent='MOST PLAYED IN THE CENTRE · TAP A SONG';return}
+ $('kicker').textContent=L===0?'YOUR UNIVERSE':L===1?'GENRE GALAXY':focused===SUN?'☀ ALBUM OF THE MONTH · '+ALB[SUN].a.toUpperCase():ALB[focused].gs?'★ BEST SELLER · '+GENRES[ALB[focused].g].n.toUpperCase()+' · '+ALB[focused].a.toUpperCase():GENRES[ALB[focused].g].n.toUpperCase()+' · '+ALB[focused].a.toUpperCase();
  $('h1').textContent=L===0?'Explore':L===1?GENRES[fGenre].n:ALB[focused].n;
  $('back').style.display=L?'flex':'none';document.body.classList.toggle('deep',!!L);
  $('back').textContent=L===2&&fGenre>=0?'← '+GENRES[fGenre].n.toUpperCase():'← ALL GENRES';
- $('hint').textContent=L===0?'DRAG TO ORBIT · TAP A GENRE · PINCH TO ZOOM':L===1?'':'DRAG TO SPIN THE ORBIT · TAP A TRACK';
- document.querySelectorAll('.chip').forEach(c=>{const on=+c.dataset.g===fGenre;c.classList.toggle('on',on);if(on)chips.scrollTo({left:c.offsetLeft-(chips.clientWidth-c.offsetWidth)/2,behavior:'smooth'})})}
-function focusGenre(gi){fGenre=gi;focused=-1;tfocus=GENRES[gi].c.slice();tdist=DIST_GENRE;tpitch=-.85;vp=0;setUI()}
-function focusAlbum(i){if(ALB[i].sun)fGenre=-1;else if(fGenre<0||!inGenre(i,fGenre))fGenre=ALB[i].g;focused=i;tfocus=ALB[i].p.slice();tdist=ALB[i].sun?760:DIST_ALBUM;setUI()}
-function goHome(){fGenre=-1;focused=-1;tfocus=HOME.slice();tdist=DIST_ALL;tpitch=-.68;setUI()}
+ $('hint').textContent=L<2?'':'DRAG TO SPIN THE ORBIT · TAP A TRACK'}
+function focusGenre(gi){popMode=false;fGenre=gi;focused=-1;tfocus=GENRES[gi].c.slice();tdist=DIST_GENRE;tpitch=-.85;vp=0;setUI()}
+function focusAlbum(i){popMode=false;if(ALB[i].sun)fGenre=-1;else if(fGenre<0||!inGenre(i,fGenre))fGenre=ALB[i].g;focused=i;tfocus=ALB[i].p.slice();tdist=ALB[i].sun?760:DIST_ALBUM;setUI()}
+function enterPopular(){computePop();popMode=true;fGenre=-1;focused=-1;tfocus=HOME.slice();tdist=popDist();tpitch=-1.12;vp=0;setUI()}
+function goHome(){popMode=false;fGenre=-1;focused=-1;tfocus=HOME.slice();tdist=DIST_ALL;tpitch=-.68;setUI()}
 $('back').onclick=()=>{if(focused>=0&&fGenre>=0)focusGenre(fGenre);else goHome()};
 const chips=$('chips');
-[{n:'All',g:-1},...GENRES.map((G,i)=>({n:G.n,g:i}))].forEach(c=>{const b=document.createElement('button');b.className='chip';b.dataset.g=c.g;
- b.innerHTML=c.n+(c.g>=0?`<b>${ALB.filter((a,i)=>inGenre(i,c.g)).length}</b>`:'');b.onclick=()=>c.g<0?goHome():focusGenre(c.g);chips.appendChild(b)});
+[{n:'All',g:-1},{n:'Popular',g:'pop'},...GENRES.map((G,i)=>({n:G.n,g:i}))].forEach(c=>{const b=document.createElement('button');b.className='chip';b.dataset.g=c.g;
+ b.innerHTML=c.n+(c.g!=='pop'&&c.g>=0?`<b>${ALB.filter((a,i)=>inGenre(i,c.g)).length}</b>`:'');b.onclick=()=>c.g==='pop'?enterPopular():c.g<0?goHome():focusGenre(c.g);chips.appendChild(b)});
 /* mouse: drag or use the wheel to slide the genre row (touch scrolls natively) */
 {let drag=null;
  chips.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')drag={x:e.clientX,left:chips.scrollLeft,moved:false}});
@@ -240,23 +316,27 @@ cv.addEventListener('wheel',e=>{tdist=Math.max(260,Math.min(2600,tdist+e.deltaY*
 cv.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)tdist=Math.max(260,Math.min(2600,tdist*(pinch/d)));pinch=d}},{passive:true});
 cv.addEventListener('touchend',()=>pinch=null);
 function tap(x,y){const h=[...hits].reverse().find(h=>Math.hypot(h.x-x,h.y-y)<h.r);if(!h)return;
+ if(h.type==='song'){if(ALB[h.i].tr[h.ti].k==='buy')toast('Not owned — buy for $1.29 to play');now={al:h.i,t:h.ti};return setPlayer()}
  if(h.type==='genre')return focusGenre(h.i);
  if(h.type==='album'){if(level()===0&&!ALB[h.i].sun)return focusGenre(ALB[h.i].g);return focusAlbum(h.i)}
  const tr=ALB[h.i].tr[h.ti];if(tr.k==='buy')toast('Not owned — buy for $1.29 to play');now={al:h.i,t:h.ti};setPlayer();if(focused!==h.i)focusAlbum(h.i)}
 
 /* ---------- player + quota ---------- */
-const audio=new Audio();audio.preload='auto';
+const audio=new Audio();audio.preload='auto';MUOffline.attach(audio);
 const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-function syncAudio(){const tr=ALB[now.al].tr[now.t],src=new URL(tr.src,location.href).href;if(audio.src!==src)audio.src=src;
+function syncAudio(){const tr=ALB[now.al].tr[now.t],src=new URL(MUOffline.srcFor({kind:tr.k,flac:tr.flac,src:tr.src}),location.href).href;if(audio.src!==src)audio.src=src;
  if(playing)audio.play().catch(()=>{playing=false;setPP()});else audio.pause()}
 audio.ontimeupdate=()=>{const ps=$('psub'),tr=ALB[now.al].tr[now.t];ps.textContent=ps.dataset.base+' · '+fmtT(audio.currentTime)+' / '+fmtT(audio.duration||tr.dur)};
 audio.onended=()=>{const al=ALB[now.al];for(let k=1;k<=al.tr.length;k++){const t=(now.t+k)%al.tr.length;if(al.tr[t].k!=='buy'){now={al:now.al,t};break}}setPlayer()};
-audio.onerror=()=>toast('Couldn’t load audio for '+ALB[now.al].tr[now.t].n);
-function setPlayer(autoplay=true){const al=ALB[now.al],tr=al.tr[now.t];$('pname').textContent=tr.n;$('pimg').src=al.img;const ps=$('psub');$('own').style.display=tr.k==='own'?'none':'block';
- if(tr.k==='own'){ps.textContent='OWNED · FREE';ps.style.color='#ffffff80';playing=autoplay}else if(tr.k==='buy'){ps.textContent='NOT OWNED · $1.29';ps.style.color='#ffffff80';playing=false}else{ps.textContent='STREAMING · USES TIME';ps.style.color=OR;playing=autoplay}ps.dataset.base=ps.textContent;setPP();syncAudio()}
+audio.onerror=()=>/\.flac$/.test(audio.src)||toast('Couldn’t load audio for '+ALB[now.al].tr[now.t].n);
+function setPlayer(autoplay=true){const al=ALB[now.al],tr=al.tr[now.t];if(autoplay&&tr.k!=='buy')countPlay(al,tr);$('pname').textContent=tr.n;$('pimg').src=al.img;const ps=$('psub');renderOwn();
+ if(tr.k==='own'){ps.textContent='OWNED · FLAC'+(MUOffline.isOffline(tr)?' · OFFLINE':'');ps.style.color='#ffffff80';playing=autoplay}else if(tr.k==='buy'){ps.textContent='NOT OWNED · $1.29';ps.style.color='#ffffff80';playing=false}else{ps.textContent='STREAMING · USES TIME';ps.style.color=OR;playing=autoplay}ps.dataset.base=ps.textContent;setPP();syncAudio()}
 function setPP(){$('ppi').innerHTML=playing?'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="M7 5l12 7-12 7z"/>'}
 $('pp').onclick=()=>{const tr=ALB[now.al].tr[now.t];if(tr.k==='buy'){toast('Buy this track to play it');return}playing=!playing;setPP();syncAudio()};
-$('own').onclick=()=>{location.href='owned.html'};
+function renderOwn(){const al=ALB[now.al],tr=al.tr[now.t],b=$('own');b.style.display=tr.k==='own'?'none':'block';
+ b.textContent=MUCart.hasTrack(al.n,tr.n)?'IN CART':'OWN $'+MUCart.TRACK_PRICE;$('cartCount').textContent=MUCart.count()||''}
+MUCart.onChange(renderOwn);
+$('own').onclick=()=>{const al=ALB[now.al],tr=al.tr[now.t];if(MUCart.hasTrack(al.n,tr.n)){location.href='cart.html';return}toast(MUCart.add({type:'track',album:al.n,track:tr.n}).msg)};
 $('player').onclick=e=>{
  // composedPath() still works when #pp has already swapped out its icon (detached e.target)
  const path=e.composedPath();if(path.includes($('own'))||path.includes($('pp')))return;
@@ -274,10 +354,10 @@ setInterval(()=>{const tr=ALB[now.al].tr[now.t];if(!audio.paused&&tr.k==='stream
  dist+=(tdist-dist)*.07;for(let k=0;k<3;k++)focus[k]+=(tfocus[k]-focus[k])*.07;requestAnimationFrame(anim)})();
 /* ---------- keep view + player across page visits (e.g. album list and back) ---------- */
 const SAVE_KEY='mu.universe';
-function saveState(){try{sessionStorage.setItem(SAVE_KEY,JSON.stringify({yaw,pitch,tdist,time,spinOff,fGenre,focused,now,pos:audio.currentTime||0,quota}))}catch{}}
+function saveState(){try{sessionStorage.setItem(SAVE_KEY,JSON.stringify({yaw,pitch,tdist,time,spinOff,fGenre,focused,popMode,now,pos:audio.currentTime||0,quota}))}catch{}}
 function restoreState(){let s;try{s=JSON.parse(sessionStorage.getItem(SAVE_KEY))}catch{}
  if(!s||!ALB[s.now?.al]?.tr[s.now.t])return 0;
- ({yaw,pitch,time,spinOff,fGenre,focused,now,quota}=s);dist=tdist=s.tdist;vy=0;tpitch=null;
+ ({yaw,pitch,time,spinOff,fGenre,focused,now,quota}=s);popMode=!!s.popMode;popK=popMode?1:0;dist=tdist=s.tdist;vy=0;tpitch=null;
  updateOrbits(time*ORBIT_SPEED);focus=(focused>=0?ALB[focused].p:fGenre>=0?GENRES[fGenre].c:HOME).slice();tfocus=focus.slice();
  showQuota();return s.pos||0}
 addEventListener('pagehide',saveState);
@@ -285,6 +365,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveState()
 // coming back via the browser's back button can restore this page from bfcache with audio already stopped
 addEventListener('pageshow',e=>{if(e.persisted){playing=false;audio.pause();setPP()}});
 
+computePop();
 const resumeAt=restoreState();
 setUI();setPlayer(false);if(resumeAt)audio.currentTime=resumeAt;draw();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');

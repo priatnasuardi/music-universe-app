@@ -11,61 +11,71 @@ window.MU_CATALOG = {
      "name": "Salt Lines",
      "kind": "own",
      "dur": 28,
-     "src": "audio/low-tide-hours/01-salt-lines.mp3"
+     "src": "audio/low-tide-hours/01-salt-lines.mp3",
+     "flac": "audio-flac/low-tide-hours/01-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "stream",
      "dur": 33,
-     "src": "audio/low-tide-hours/02-undertow.mp3"
+     "src": "audio/low-tide-hours/02-undertow.mp3",
+     "flac": "audio-flac/low-tide-hours/02-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "stream",
      "dur": 38,
-     "src": "audio/low-tide-hours/03-glasshouse.mp3"
+     "src": "audio/low-tide-hours/03-glasshouse.mp3",
+     "flac": "audio-flac/low-tide-hours/03-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "own",
      "dur": 43,
-     "src": "audio/low-tide-hours/04-harbour-lights.mp3"
+     "src": "audio/low-tide-hours/04-harbour-lights.mp3",
+     "flac": "audio-flac/low-tide-hours/04-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "stream",
      "dur": 48,
-     "src": "audio/low-tide-hours/05-paper-moons.mp3"
+     "src": "audio/low-tide-hours/05-paper-moons.mp3",
+     "flac": "audio-flac/low-tide-hours/05-paper-moons.flac"
     },
     {
      "name": "Slow Weather",
      "kind": "buy",
      "dur": 32,
-     "src": "audio/low-tide-hours/06-slow-weather.mp3"
+     "src": "audio/low-tide-hours/06-slow-weather.mp3",
+     "flac": "audio-flac/low-tide-hours/06-slow-weather.flac"
     },
     {
      "name": "Northbound",
      "kind": "own",
      "dur": 37,
-     "src": "audio/low-tide-hours/07-northbound.mp3"
+     "src": "audio/low-tide-hours/07-northbound.mp3",
+     "flac": "audio-flac/low-tide-hours/07-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "stream",
      "dur": 42,
-     "src": "audio/low-tide-hours/08-tidewater.mp3"
+     "src": "audio/low-tide-hours/08-tidewater.mp3",
+     "flac": "audio-flac/low-tide-hours/08-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "buy",
      "dur": 47,
-     "src": "audio/low-tide-hours/09-low-hum.mp3"
+     "src": "audio/low-tide-hours/09-low-hum.mp3",
+     "flac": "audio-flac/low-tide-hours/09-low-hum.flac"
     },
     {
      "name": "Afterglow",
      "kind": "stream",
      "dur": 31,
-     "src": "audio/low-tide-hours/10-afterglow.mp3"
+     "src": "audio/low-tide-hours/10-afterglow.mp3",
+     "flac": "audio-flac/low-tide-hours/10-afterglow.flac"
     }
    ]
   },
@@ -79,37 +89,43 @@ window.MU_CATALOG = {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 35,
-     "src": "audio/saltwater-blue/01-harbour-lights.mp3"
+     "src": "audio/saltwater-blue/01-harbour-lights.mp3",
+     "flac": "audio-flac/saltwater-blue/01-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "stream",
      "dur": 40,
-     "src": "audio/saltwater-blue/02-paper-moons.mp3"
+     "src": "audio/saltwater-blue/02-paper-moons.mp3",
+     "flac": "audio-flac/saltwater-blue/02-paper-moons.flac"
     },
     {
      "name": "Slow Weather",
      "kind": "own",
      "dur": 45,
-     "src": "audio/saltwater-blue/03-slow-weather.mp3"
+     "src": "audio/saltwater-blue/03-slow-weather.mp3",
+     "flac": "audio-flac/saltwater-blue/03-slow-weather.flac"
     },
     {
      "name": "Northbound",
      "kind": "stream",
      "dur": 29,
-     "src": "audio/saltwater-blue/04-northbound.mp3"
+     "src": "audio/saltwater-blue/04-northbound.mp3",
+     "flac": "audio-flac/saltwater-blue/04-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "buy",
      "dur": 34,
-     "src": "audio/saltwater-blue/05-tidewater.mp3"
+     "src": "audio/saltwater-blue/05-tidewater.mp3",
+     "flac": "audio-flac/saltwater-blue/05-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "own",
      "dur": 39,
-     "src": "audio/saltwater-blue/06-low-hum.mp3"
+     "src": "audio/saltwater-blue/06-low-hum.mp3",
+     "flac": "audio-flac/saltwater-blue/06-low-hum.flac"
     }
    ]
   },
@@ -123,43 +139,50 @@ window.MU_CATALOG = {
      "name": "Northbound",
      "kind": "stream",
      "dur": 42,
-     "src": "audio/quiet-rooms/01-northbound.mp3"
+     "src": "audio/quiet-rooms/01-northbound.mp3",
+     "flac": "audio-flac/quiet-rooms/01-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "own",
      "dur": 47,
-     "src": "audio/quiet-rooms/02-tidewater.mp3"
+     "src": "audio/quiet-rooms/02-tidewater.mp3",
+     "flac": "audio-flac/quiet-rooms/02-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "stream",
      "dur": 31,
-     "src": "audio/quiet-rooms/03-low-hum.mp3"
+     "src": "audio/quiet-rooms/03-low-hum.mp3",
+     "flac": "audio-flac/quiet-rooms/03-low-hum.flac"
     },
     {
      "name": "Afterglow",
      "kind": "buy",
      "dur": 36,
-     "src": "audio/quiet-rooms/04-afterglow.mp3"
+     "src": "audio/quiet-rooms/04-afterglow.mp3",
+     "flac": "audio-flac/quiet-rooms/04-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "own",
      "dur": 41,
-     "src": "audio/quiet-rooms/05-drift.mp3"
+     "src": "audio/quiet-rooms/05-drift.mp3",
+     "flac": "audio-flac/quiet-rooms/05-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "stream",
      "dur": 46,
-     "src": "audio/quiet-rooms/06-coda.mp3"
+     "src": "audio/quiet-rooms/06-coda.mp3",
+     "flac": "audio-flac/quiet-rooms/06-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "buy",
      "dur": 30,
-     "src": "audio/quiet-rooms/07-salt-lines.mp3"
+     "src": "audio/quiet-rooms/07-salt-lines.mp3",
+     "flac": "audio-flac/quiet-rooms/07-salt-lines.flac"
     }
    ]
   },
@@ -173,49 +196,57 @@ window.MU_CATALOG = {
      "name": "Afterglow",
      "kind": "own",
      "dur": 28,
-     "src": "audio/undercurrent/01-afterglow.mp3"
+     "src": "audio/undercurrent/01-afterglow.mp3",
+     "flac": "audio-flac/undercurrent/01-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "stream",
      "dur": 33,
-     "src": "audio/undercurrent/02-drift.mp3"
+     "src": "audio/undercurrent/02-drift.mp3",
+     "flac": "audio-flac/undercurrent/02-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "buy",
      "dur": 38,
-     "src": "audio/undercurrent/03-coda.mp3"
+     "src": "audio/undercurrent/03-coda.mp3",
+     "flac": "audio-flac/undercurrent/03-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "own",
      "dur": 43,
-     "src": "audio/undercurrent/04-salt-lines.mp3"
+     "src": "audio/undercurrent/04-salt-lines.mp3",
+     "flac": "audio-flac/undercurrent/04-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "stream",
      "dur": 48,
-     "src": "audio/undercurrent/05-undertow.mp3"
+     "src": "audio/undercurrent/05-undertow.mp3",
+     "flac": "audio-flac/undercurrent/05-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "buy",
      "dur": 32,
-     "src": "audio/undercurrent/06-glasshouse.mp3"
+     "src": "audio/undercurrent/06-glasshouse.mp3",
+     "flac": "audio-flac/undercurrent/06-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 37,
-     "src": "audio/undercurrent/07-harbour-lights.mp3"
+     "src": "audio/undercurrent/07-harbour-lights.mp3",
+     "flac": "audio-flac/undercurrent/07-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "own",
      "dur": 42,
-     "src": "audio/undercurrent/08-paper-moons.mp3"
+     "src": "audio/undercurrent/08-paper-moons.mp3",
+     "flac": "audio-flac/undercurrent/08-paper-moons.flac"
     }
    ]
   },
@@ -229,31 +260,36 @@ window.MU_CATALOG = {
      "name": "Salt Lines",
      "kind": "stream",
      "dur": 35,
-     "src": "audio/glass-coast/01-salt-lines.mp3"
+     "src": "audio/glass-coast/01-salt-lines.mp3",
+     "flac": "audio-flac/glass-coast/01-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "buy",
      "dur": 40,
-     "src": "audio/glass-coast/02-undertow.mp3"
+     "src": "audio/glass-coast/02-undertow.mp3",
+     "flac": "audio-flac/glass-coast/02-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "own",
      "dur": 45,
-     "src": "audio/glass-coast/03-glasshouse.mp3"
+     "src": "audio/glass-coast/03-glasshouse.mp3",
+     "flac": "audio-flac/glass-coast/03-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 29,
-     "src": "audio/glass-coast/04-harbour-lights.mp3"
+     "src": "audio/glass-coast/04-harbour-lights.mp3",
+     "flac": "audio-flac/glass-coast/04-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "buy",
      "dur": 34,
-     "src": "audio/glass-coast/05-paper-moons.mp3"
+     "src": "audio/glass-coast/05-paper-moons.mp3",
+     "flac": "audio-flac/glass-coast/05-paper-moons.flac"
     }
    ]
   },
@@ -267,37 +303,43 @@ window.MU_CATALOG = {
      "name": "Harbour Lights",
      "kind": "buy",
      "dur": 42,
-     "src": "audio/field-notes/01-harbour-lights.mp3"
+     "src": "audio/field-notes/01-harbour-lights.mp3",
+     "flac": "audio-flac/field-notes/01-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "own",
      "dur": 47,
-     "src": "audio/field-notes/02-paper-moons.mp3"
+     "src": "audio/field-notes/02-paper-moons.mp3",
+     "flac": "audio-flac/field-notes/02-paper-moons.flac"
     },
     {
      "name": "Slow Weather",
      "kind": "stream",
      "dur": 31,
-     "src": "audio/field-notes/03-slow-weather.mp3"
+     "src": "audio/field-notes/03-slow-weather.mp3",
+     "flac": "audio-flac/field-notes/03-slow-weather.flac"
     },
     {
      "name": "Northbound",
      "kind": "buy",
      "dur": 36,
-     "src": "audio/field-notes/04-northbound.mp3"
+     "src": "audio/field-notes/04-northbound.mp3",
+     "flac": "audio-flac/field-notes/04-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "stream",
      "dur": 41,
-     "src": "audio/field-notes/05-tidewater.mp3"
+     "src": "audio/field-notes/05-tidewater.mp3",
+     "flac": "audio-flac/field-notes/05-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "own",
      "dur": 46,
-     "src": "audio/field-notes/06-low-hum.mp3"
+     "src": "audio/field-notes/06-low-hum.mp3",
+     "flac": "audio-flac/field-notes/06-low-hum.flac"
     }
    ]
   },
@@ -311,43 +353,50 @@ window.MU_CATALOG = {
      "name": "Northbound",
      "kind": "own",
      "dur": 28,
-     "src": "audio/harbour-songs/01-northbound.mp3"
+     "src": "audio/harbour-songs/01-northbound.mp3",
+     "flac": "audio-flac/harbour-songs/01-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "stream",
      "dur": 33,
-     "src": "audio/harbour-songs/02-tidewater.mp3"
+     "src": "audio/harbour-songs/02-tidewater.mp3",
+     "flac": "audio-flac/harbour-songs/02-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "buy",
      "dur": 38,
-     "src": "audio/harbour-songs/03-low-hum.mp3"
+     "src": "audio/harbour-songs/03-low-hum.mp3",
+     "flac": "audio-flac/harbour-songs/03-low-hum.flac"
     },
     {
      "name": "Afterglow",
      "kind": "stream",
      "dur": 43,
-     "src": "audio/harbour-songs/04-afterglow.mp3"
+     "src": "audio/harbour-songs/04-afterglow.mp3",
+     "flac": "audio-flac/harbour-songs/04-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "own",
      "dur": 48,
-     "src": "audio/harbour-songs/05-drift.mp3"
+     "src": "audio/harbour-songs/05-drift.mp3",
+     "flac": "audio-flac/harbour-songs/05-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "stream",
      "dur": 32,
-     "src": "audio/harbour-songs/06-coda.mp3"
+     "src": "audio/harbour-songs/06-coda.mp3",
+     "flac": "audio-flac/harbour-songs/06-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "stream",
      "dur": 37,
-     "src": "audio/harbour-songs/07-salt-lines.mp3"
+     "src": "audio/harbour-songs/07-salt-lines.mp3",
+     "flac": "audio-flac/harbour-songs/07-salt-lines.flac"
     }
    ]
   },
@@ -361,49 +410,57 @@ window.MU_CATALOG = {
      "name": "Afterglow",
      "kind": "stream",
      "dur": 35,
-     "src": "audio/night-ferry/01-afterglow.mp3"
+     "src": "audio/night-ferry/01-afterglow.mp3",
+     "flac": "audio-flac/night-ferry/01-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "buy",
      "dur": 40,
-     "src": "audio/night-ferry/02-drift.mp3"
+     "src": "audio/night-ferry/02-drift.mp3",
+     "flac": "audio-flac/night-ferry/02-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "stream",
      "dur": 45,
-     "src": "audio/night-ferry/03-coda.mp3"
+     "src": "audio/night-ferry/03-coda.mp3",
+     "flac": "audio-flac/night-ferry/03-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "own",
      "dur": 29,
-     "src": "audio/night-ferry/04-salt-lines.mp3"
+     "src": "audio/night-ferry/04-salt-lines.mp3",
+     "flac": "audio-flac/night-ferry/04-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "stream",
      "dur": 34,
-     "src": "audio/night-ferry/05-undertow.mp3"
+     "src": "audio/night-ferry/05-undertow.mp3",
+     "flac": "audio-flac/night-ferry/05-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "stream",
      "dur": 39,
-     "src": "audio/night-ferry/06-glasshouse.mp3"
+     "src": "audio/night-ferry/06-glasshouse.mp3",
+     "flac": "audio-flac/night-ferry/06-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "own",
      "dur": 44,
-     "src": "audio/night-ferry/07-harbour-lights.mp3"
+     "src": "audio/night-ferry/07-harbour-lights.mp3",
+     "flac": "audio-flac/night-ferry/07-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "stream",
      "dur": 28,
-     "src": "audio/night-ferry/08-paper-moons.mp3"
+     "src": "audio/night-ferry/08-paper-moons.mp3",
+     "flac": "audio-flac/night-ferry/08-paper-moons.flac"
     }
    ]
   },
@@ -417,31 +474,36 @@ window.MU_CATALOG = {
      "name": "Salt Lines",
      "kind": "buy",
      "dur": 42,
-     "src": "audio/neon-shoals/01-salt-lines.mp3"
+     "src": "audio/neon-shoals/01-salt-lines.mp3",
+     "flac": "audio-flac/neon-shoals/01-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "stream",
      "dur": 47,
-     "src": "audio/neon-shoals/02-undertow.mp3"
+     "src": "audio/neon-shoals/02-undertow.mp3",
+     "flac": "audio-flac/neon-shoals/02-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "own",
      "dur": 31,
-     "src": "audio/neon-shoals/03-glasshouse.mp3"
+     "src": "audio/neon-shoals/03-glasshouse.mp3",
+     "flac": "audio-flac/neon-shoals/03-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 36,
-     "src": "audio/neon-shoals/04-harbour-lights.mp3"
+     "src": "audio/neon-shoals/04-harbour-lights.mp3",
+     "flac": "audio-flac/neon-shoals/04-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "stream",
      "dur": 41,
-     "src": "audio/neon-shoals/05-paper-moons.mp3"
+     "src": "audio/neon-shoals/05-paper-moons.mp3",
+     "flac": "audio-flac/neon-shoals/05-paper-moons.flac"
     }
    ]
   },
@@ -455,37 +517,43 @@ window.MU_CATALOG = {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 28,
-     "src": "audio/static-bloom/01-harbour-lights.mp3"
+     "src": "audio/static-bloom/01-harbour-lights.mp3",
+     "flac": "audio-flac/static-bloom/01-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "own",
      "dur": 33,
-     "src": "audio/static-bloom/02-paper-moons.mp3"
+     "src": "audio/static-bloom/02-paper-moons.mp3",
+     "flac": "audio-flac/static-bloom/02-paper-moons.flac"
     },
     {
      "name": "Slow Weather",
      "kind": "stream",
      "dur": 38,
-     "src": "audio/static-bloom/03-slow-weather.mp3"
+     "src": "audio/static-bloom/03-slow-weather.mp3",
+     "flac": "audio-flac/static-bloom/03-slow-weather.flac"
     },
     {
      "name": "Northbound",
      "kind": "stream",
      "dur": 43,
-     "src": "audio/static-bloom/04-northbound.mp3"
+     "src": "audio/static-bloom/04-northbound.mp3",
+     "flac": "audio-flac/static-bloom/04-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "own",
      "dur": 48,
-     "src": "audio/static-bloom/05-tidewater.mp3"
+     "src": "audio/static-bloom/05-tidewater.mp3",
+     "flac": "audio-flac/static-bloom/05-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "stream",
      "dur": 32,
-     "src": "audio/static-bloom/06-low-hum.mp3"
+     "src": "audio/static-bloom/06-low-hum.mp3",
+     "flac": "audio-flac/static-bloom/06-low-hum.flac"
     }
    ]
   },
@@ -499,43 +567,50 @@ window.MU_CATALOG = {
      "name": "Northbound",
      "kind": "own",
      "dur": 35,
-     "src": "audio/blue-hour-trio/01-northbound.mp3"
+     "src": "audio/blue-hour-trio/01-northbound.mp3",
+     "flac": "audio-flac/blue-hour-trio/01-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "stream",
      "dur": 40,
-     "src": "audio/blue-hour-trio/02-tidewater.mp3"
+     "src": "audio/blue-hour-trio/02-tidewater.mp3",
+     "flac": "audio-flac/blue-hour-trio/02-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "stream",
      "dur": 45,
-     "src": "audio/blue-hour-trio/03-low-hum.mp3"
+     "src": "audio/blue-hour-trio/03-low-hum.mp3",
+     "flac": "audio-flac/blue-hour-trio/03-low-hum.flac"
     },
     {
      "name": "Afterglow",
      "kind": "own",
      "dur": 29,
-     "src": "audio/blue-hour-trio/04-afterglow.mp3"
+     "src": "audio/blue-hour-trio/04-afterglow.mp3",
+     "flac": "audio-flac/blue-hour-trio/04-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "stream",
      "dur": 34,
-     "src": "audio/blue-hour-trio/05-drift.mp3"
+     "src": "audio/blue-hour-trio/05-drift.mp3",
+     "flac": "audio-flac/blue-hour-trio/05-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "buy",
      "dur": 39,
-     "src": "audio/blue-hour-trio/06-coda.mp3"
+     "src": "audio/blue-hour-trio/06-coda.mp3",
+     "flac": "audio-flac/blue-hour-trio/06-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "own",
      "dur": 44,
-     "src": "audio/blue-hour-trio/07-salt-lines.mp3"
+     "src": "audio/blue-hour-trio/07-salt-lines.mp3",
+     "flac": "audio-flac/blue-hour-trio/07-salt-lines.flac"
     }
    ]
   },
@@ -549,49 +624,57 @@ window.MU_CATALOG = {
      "name": "Afterglow",
      "kind": "stream",
      "dur": 42,
-     "src": "audio/smoke-rings/01-afterglow.mp3"
+     "src": "audio/smoke-rings/01-afterglow.mp3",
+     "flac": "audio-flac/smoke-rings/01-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "stream",
      "dur": 47,
-     "src": "audio/smoke-rings/02-drift.mp3"
+     "src": "audio/smoke-rings/02-drift.mp3",
+     "flac": "audio-flac/smoke-rings/02-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "own",
      "dur": 31,
-     "src": "audio/smoke-rings/03-coda.mp3"
+     "src": "audio/smoke-rings/03-coda.mp3",
+     "flac": "audio-flac/smoke-rings/03-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "stream",
      "dur": 36,
-     "src": "audio/smoke-rings/04-salt-lines.mp3"
+     "src": "audio/smoke-rings/04-salt-lines.mp3",
+     "flac": "audio-flac/smoke-rings/04-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "buy",
      "dur": 41,
-     "src": "audio/smoke-rings/05-undertow.mp3"
+     "src": "audio/smoke-rings/05-undertow.mp3",
+     "flac": "audio-flac/smoke-rings/05-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "own",
      "dur": 46,
-     "src": "audio/smoke-rings/06-glasshouse.mp3"
+     "src": "audio/smoke-rings/06-glasshouse.mp3",
+     "flac": "audio-flac/smoke-rings/06-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 30,
-     "src": "audio/smoke-rings/07-harbour-lights.mp3"
+     "src": "audio/smoke-rings/07-harbour-lights.mp3",
+     "flac": "audio-flac/smoke-rings/07-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "buy",
      "dur": 35,
-     "src": "audio/smoke-rings/08-paper-moons.mp3"
+     "src": "audio/smoke-rings/08-paper-moons.mp3",
+     "flac": "audio-flac/smoke-rings/08-paper-moons.flac"
     }
    ]
   },
@@ -605,31 +688,36 @@ window.MU_CATALOG = {
      "name": "Salt Lines",
      "kind": "stream",
      "dur": 28,
-     "src": "audio/long-horizon/01-salt-lines.mp3"
+     "src": "audio/long-horizon/01-salt-lines.mp3",
+     "flac": "audio-flac/long-horizon/01-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "own",
      "dur": 33,
-     "src": "audio/long-horizon/02-undertow.mp3"
+     "src": "audio/long-horizon/02-undertow.mp3",
+     "flac": "audio-flac/long-horizon/02-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "stream",
      "dur": 38,
-     "src": "audio/long-horizon/03-glasshouse.mp3"
+     "src": "audio/long-horizon/03-glasshouse.mp3",
+     "flac": "audio-flac/long-horizon/03-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "buy",
      "dur": 43,
-     "src": "audio/long-horizon/04-harbour-lights.mp3"
+     "src": "audio/long-horizon/04-harbour-lights.mp3",
+     "flac": "audio-flac/long-horizon/04-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "own",
      "dur": 48,
-     "src": "audio/long-horizon/05-paper-moons.mp3"
+     "src": "audio/long-horizon/05-paper-moons.mp3",
+     "flac": "audio-flac/long-horizon/05-paper-moons.flac"
     }
    ]
   },
@@ -643,37 +731,43 @@ window.MU_CATALOG = {
      "name": "Harbour Lights",
      "kind": "own",
      "dur": 35,
-     "src": "audio/northern-wires/01-harbour-lights.mp3"
+     "src": "audio/northern-wires/01-harbour-lights.mp3",
+     "flac": "audio-flac/northern-wires/01-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "stream",
      "dur": 40,
-     "src": "audio/northern-wires/02-paper-moons.mp3"
+     "src": "audio/northern-wires/02-paper-moons.mp3",
+     "flac": "audio-flac/northern-wires/02-paper-moons.flac"
     },
     {
      "name": "Slow Weather",
      "kind": "buy",
      "dur": 45,
-     "src": "audio/northern-wires/03-slow-weather.mp3"
+     "src": "audio/northern-wires/03-slow-weather.mp3",
+     "flac": "audio-flac/northern-wires/03-slow-weather.flac"
     },
     {
      "name": "Northbound",
      "kind": "own",
      "dur": 29,
-     "src": "audio/northern-wires/04-northbound.mp3"
+     "src": "audio/northern-wires/04-northbound.mp3",
+     "flac": "audio-flac/northern-wires/04-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "stream",
      "dur": 34,
-     "src": "audio/northern-wires/05-tidewater.mp3"
+     "src": "audio/northern-wires/05-tidewater.mp3",
+     "flac": "audio-flac/northern-wires/05-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "buy",
      "dur": 39,
-     "src": "audio/northern-wires/06-low-hum.mp3"
+     "src": "audio/northern-wires/06-low-hum.mp3",
+     "flac": "audio-flac/northern-wires/06-low-hum.flac"
     }
    ]
   },
@@ -687,43 +781,50 @@ window.MU_CATALOG = {
      "name": "Northbound",
      "kind": "stream",
      "dur": 42,
-     "src": "audio/glacier-static/01-northbound.mp3"
+     "src": "audio/glacier-static/01-northbound.mp3",
+     "flac": "audio-flac/glacier-static/01-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "buy",
      "dur": 47,
-     "src": "audio/glacier-static/02-tidewater.mp3"
+     "src": "audio/glacier-static/02-tidewater.mp3",
+     "flac": "audio-flac/glacier-static/02-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "own",
      "dur": 31,
-     "src": "audio/glacier-static/03-low-hum.mp3"
+     "src": "audio/glacier-static/03-low-hum.mp3",
+     "flac": "audio-flac/glacier-static/03-low-hum.flac"
     },
     {
      "name": "Afterglow",
      "kind": "stream",
      "dur": 36,
-     "src": "audio/glacier-static/04-afterglow.mp3"
+     "src": "audio/glacier-static/04-afterglow.mp3",
+     "flac": "audio-flac/glacier-static/04-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "buy",
      "dur": 41,
-     "src": "audio/glacier-static/05-drift.mp3"
+     "src": "audio/glacier-static/05-drift.mp3",
+     "flac": "audio-flac/glacier-static/05-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "stream",
      "dur": 46,
-     "src": "audio/glacier-static/06-coda.mp3"
+     "src": "audio/glacier-static/06-coda.mp3",
+     "flac": "audio-flac/glacier-static/06-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "own",
      "dur": 30,
-     "src": "audio/glacier-static/07-salt-lines.mp3"
+     "src": "audio/glacier-static/07-salt-lines.mp3",
+     "flac": "audio-flac/glacier-static/07-salt-lines.flac"
     }
    ]
   },
@@ -737,49 +838,57 @@ window.MU_CATALOG = {
      "name": "Afterglow",
      "kind": "buy",
      "dur": 28,
-     "src": "audio/fog-index/01-afterglow.mp3"
+     "src": "audio/fog-index/01-afterglow.mp3",
+     "flac": "audio-flac/fog-index/01-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "own",
      "dur": 33,
-     "src": "audio/fog-index/02-drift.mp3"
+     "src": "audio/fog-index/02-drift.mp3",
+     "flac": "audio-flac/fog-index/02-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "stream",
      "dur": 38,
-     "src": "audio/fog-index/03-coda.mp3"
+     "src": "audio/fog-index/03-coda.mp3",
+     "flac": "audio-flac/fog-index/03-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "buy",
      "dur": 43,
-     "src": "audio/fog-index/04-salt-lines.mp3"
+     "src": "audio/fog-index/04-salt-lines.mp3",
+     "flac": "audio-flac/fog-index/04-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "stream",
      "dur": 48,
-     "src": "audio/fog-index/05-undertow.mp3"
+     "src": "audio/fog-index/05-undertow.mp3",
+     "flac": "audio-flac/fog-index/05-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "own",
      "dur": 32,
-     "src": "audio/fog-index/06-glasshouse.mp3"
+     "src": "audio/fog-index/06-glasshouse.mp3",
+     "flac": "audio-flac/fog-index/06-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 37,
-     "src": "audio/fog-index/07-harbour-lights.mp3"
+     "src": "audio/fog-index/07-harbour-lights.mp3",
+     "flac": "audio-flac/fog-index/07-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "stream",
      "dur": 42,
-     "src": "audio/fog-index/08-paper-moons.mp3"
+     "src": "audio/fog-index/08-paper-moons.mp3",
+     "flac": "audio-flac/fog-index/08-paper-moons.flac"
     }
    ]
   },
@@ -793,31 +902,36 @@ window.MU_CATALOG = {
      "name": "Salt Lines",
      "kind": "own",
      "dur": 35,
-     "src": "audio/still-water-radio/01-salt-lines.mp3"
+     "src": "audio/still-water-radio/01-salt-lines.mp3",
+     "flac": "audio-flac/still-water-radio/01-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "stream",
      "dur": 40,
-     "src": "audio/still-water-radio/02-undertow.mp3"
+     "src": "audio/still-water-radio/02-undertow.mp3",
+     "flac": "audio-flac/still-water-radio/02-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "buy",
      "dur": 45,
-     "src": "audio/still-water-radio/03-glasshouse.mp3"
+     "src": "audio/still-water-radio/03-glasshouse.mp3",
+     "flac": "audio-flac/still-water-radio/03-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 29,
-     "src": "audio/still-water-radio/04-harbour-lights.mp3"
+     "src": "audio/still-water-radio/04-harbour-lights.mp3",
+     "flac": "audio-flac/still-water-radio/04-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "own",
      "dur": 34,
-     "src": "audio/still-water-radio/05-paper-moons.mp3"
+     "src": "audio/still-water-radio/05-paper-moons.mp3",
+     "flac": "audio-flac/still-water-radio/05-paper-moons.flac"
     }
    ]
   },
@@ -831,37 +945,43 @@ window.MU_CATALOG = {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 42,
-     "src": "audio/soft-machines/01-harbour-lights.mp3"
+     "src": "audio/soft-machines/01-harbour-lights.mp3",
+     "flac": "audio-flac/soft-machines/01-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "buy",
      "dur": 47,
-     "src": "audio/soft-machines/02-paper-moons.mp3"
+     "src": "audio/soft-machines/02-paper-moons.mp3",
+     "flac": "audio-flac/soft-machines/02-paper-moons.flac"
     },
     {
      "name": "Slow Weather",
      "kind": "stream",
      "dur": 31,
-     "src": "audio/soft-machines/03-slow-weather.mp3"
+     "src": "audio/soft-machines/03-slow-weather.mp3",
+     "flac": "audio-flac/soft-machines/03-slow-weather.flac"
     },
     {
      "name": "Northbound",
      "kind": "own",
      "dur": 36,
-     "src": "audio/soft-machines/04-northbound.mp3"
+     "src": "audio/soft-machines/04-northbound.mp3",
+     "flac": "audio-flac/soft-machines/04-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "stream",
      "dur": 41,
-     "src": "audio/soft-machines/05-tidewater.mp3"
+     "src": "audio/soft-machines/05-tidewater.mp3",
+     "flac": "audio-flac/soft-machines/05-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "stream",
      "dur": 46,
-     "src": "audio/soft-machines/06-low-hum.mp3"
+     "src": "audio/soft-machines/06-low-hum.mp3",
+     "flac": "audio-flac/soft-machines/06-low-hum.flac"
     }
    ]
   },
@@ -875,43 +995,50 @@ window.MU_CATALOG = {
      "name": "Northbound",
      "kind": "buy",
      "dur": 28,
-     "src": "audio/pine-ember/01-northbound.mp3"
+     "src": "audio/pine-ember/01-northbound.mp3",
+     "flac": "audio-flac/pine-ember/01-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "stream",
      "dur": 33,
-     "src": "audio/pine-ember/02-tidewater.mp3"
+     "src": "audio/pine-ember/02-tidewater.mp3",
+     "flac": "audio-flac/pine-ember/02-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "own",
      "dur": 38,
-     "src": "audio/pine-ember/03-low-hum.mp3"
+     "src": "audio/pine-ember/03-low-hum.mp3",
+     "flac": "audio-flac/pine-ember/03-low-hum.flac"
     },
     {
      "name": "Afterglow",
      "kind": "stream",
      "dur": 43,
-     "src": "audio/pine-ember/04-afterglow.mp3"
+     "src": "audio/pine-ember/04-afterglow.mp3",
+     "flac": "audio-flac/pine-ember/04-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "stream",
      "dur": 48,
-     "src": "audio/pine-ember/05-drift.mp3"
+     "src": "audio/pine-ember/05-drift.mp3",
+     "flac": "audio-flac/pine-ember/05-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "own",
      "dur": 32,
-     "src": "audio/pine-ember/06-coda.mp3"
+     "src": "audio/pine-ember/06-coda.mp3",
+     "flac": "audio-flac/pine-ember/06-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "stream",
      "dur": 37,
-     "src": "audio/pine-ember/07-salt-lines.mp3"
+     "src": "audio/pine-ember/07-salt-lines.mp3",
+     "flac": "audio-flac/pine-ember/07-salt-lines.flac"
     }
    ]
   },
@@ -925,49 +1052,57 @@ window.MU_CATALOG = {
      "name": "Afterglow",
      "kind": "stream",
      "dur": 35,
-     "src": "audio/wild-orchard/01-afterglow.mp3"
+     "src": "audio/wild-orchard/01-afterglow.mp3",
+     "flac": "audio-flac/wild-orchard/01-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "own",
      "dur": 40,
-     "src": "audio/wild-orchard/02-drift.mp3"
+     "src": "audio/wild-orchard/02-drift.mp3",
+     "flac": "audio-flac/wild-orchard/02-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "stream",
      "dur": 45,
-     "src": "audio/wild-orchard/03-coda.mp3"
+     "src": "audio/wild-orchard/03-coda.mp3",
+     "flac": "audio-flac/wild-orchard/03-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "stream",
      "dur": 29,
-     "src": "audio/wild-orchard/04-salt-lines.mp3"
+     "src": "audio/wild-orchard/04-salt-lines.mp3",
+     "flac": "audio-flac/wild-orchard/04-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "own",
      "dur": 34,
-     "src": "audio/wild-orchard/05-undertow.mp3"
+     "src": "audio/wild-orchard/05-undertow.mp3",
+     "flac": "audio-flac/wild-orchard/05-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "stream",
      "dur": 39,
-     "src": "audio/wild-orchard/06-glasshouse.mp3"
+     "src": "audio/wild-orchard/06-glasshouse.mp3",
+     "flac": "audio-flac/wild-orchard/06-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "buy",
      "dur": 44,
-     "src": "audio/wild-orchard/07-harbour-lights.mp3"
+     "src": "audio/wild-orchard/07-harbour-lights.mp3",
+     "flac": "audio-flac/wild-orchard/07-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "own",
      "dur": 28,
-     "src": "audio/wild-orchard/08-paper-moons.mp3"
+     "src": "audio/wild-orchard/08-paper-moons.mp3",
+     "flac": "audio-flac/wild-orchard/08-paper-moons.flac"
     }
    ]
   },
@@ -981,31 +1116,36 @@ window.MU_CATALOG = {
      "name": "Salt Lines",
      "kind": "own",
      "dur": 42,
-     "src": "audio/kitchen-light/01-salt-lines.mp3"
+     "src": "audio/kitchen-light/01-salt-lines.mp3",
+     "flac": "audio-flac/kitchen-light/01-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "stream",
      "dur": 47,
-     "src": "audio/kitchen-light/02-undertow.mp3"
+     "src": "audio/kitchen-light/02-undertow.mp3",
+     "flac": "audio-flac/kitchen-light/02-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "stream",
      "dur": 31,
-     "src": "audio/kitchen-light/03-glasshouse.mp3"
+     "src": "audio/kitchen-light/03-glasshouse.mp3",
+     "flac": "audio-flac/kitchen-light/03-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "own",
      "dur": 36,
-     "src": "audio/kitchen-light/04-harbour-lights.mp3"
+     "src": "audio/kitchen-light/04-harbour-lights.mp3",
+     "flac": "audio-flac/kitchen-light/04-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "stream",
      "dur": 41,
-     "src": "audio/kitchen-light/05-paper-moons.mp3"
+     "src": "audio/kitchen-light/05-paper-moons.mp3",
+     "flac": "audio-flac/kitchen-light/05-paper-moons.flac"
     }
    ]
   },
@@ -1019,37 +1159,43 @@ window.MU_CATALOG = {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 28,
-     "src": "audio/pulse-garden/01-harbour-lights.mp3"
+     "src": "audio/pulse-garden/01-harbour-lights.mp3",
+     "flac": "audio-flac/pulse-garden/01-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "stream",
      "dur": 33,
-     "src": "audio/pulse-garden/02-paper-moons.mp3"
+     "src": "audio/pulse-garden/02-paper-moons.mp3",
+     "flac": "audio-flac/pulse-garden/02-paper-moons.flac"
     },
     {
      "name": "Slow Weather",
      "kind": "own",
      "dur": 38,
-     "src": "audio/pulse-garden/03-slow-weather.mp3"
+     "src": "audio/pulse-garden/03-slow-weather.mp3",
+     "flac": "audio-flac/pulse-garden/03-slow-weather.flac"
     },
     {
      "name": "Northbound",
      "kind": "stream",
      "dur": 43,
-     "src": "audio/pulse-garden/04-northbound.mp3"
+     "src": "audio/pulse-garden/04-northbound.mp3",
+     "flac": "audio-flac/pulse-garden/04-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "buy",
      "dur": 48,
-     "src": "audio/pulse-garden/05-tidewater.mp3"
+     "src": "audio/pulse-garden/05-tidewater.mp3",
+     "flac": "audio-flac/pulse-garden/05-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "own",
      "dur": 32,
-     "src": "audio/pulse-garden/06-low-hum.mp3"
+     "src": "audio/pulse-garden/06-low-hum.mp3",
+     "flac": "audio-flac/pulse-garden/06-low-hum.flac"
     }
    ]
   },
@@ -1063,43 +1209,50 @@ window.MU_CATALOG = {
      "name": "Northbound",
      "kind": "stream",
      "dur": 35,
-     "src": "audio/chrome-tides/01-northbound.mp3"
+     "src": "audio/chrome-tides/01-northbound.mp3",
+     "flac": "audio-flac/chrome-tides/01-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "own",
      "dur": 40,
-     "src": "audio/chrome-tides/02-tidewater.mp3"
+     "src": "audio/chrome-tides/02-tidewater.mp3",
+     "flac": "audio-flac/chrome-tides/02-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "stream",
      "dur": 45,
-     "src": "audio/chrome-tides/03-low-hum.mp3"
+     "src": "audio/chrome-tides/03-low-hum.mp3",
+     "flac": "audio-flac/chrome-tides/03-low-hum.flac"
     },
     {
      "name": "Afterglow",
      "kind": "buy",
      "dur": 29,
-     "src": "audio/chrome-tides/04-afterglow.mp3"
+     "src": "audio/chrome-tides/04-afterglow.mp3",
+     "flac": "audio-flac/chrome-tides/04-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "own",
      "dur": 34,
-     "src": "audio/chrome-tides/05-drift.mp3"
+     "src": "audio/chrome-tides/05-drift.mp3",
+     "flac": "audio-flac/chrome-tides/05-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "stream",
      "dur": 39,
-     "src": "audio/chrome-tides/06-coda.mp3"
+     "src": "audio/chrome-tides/06-coda.mp3",
+     "flac": "audio-flac/chrome-tides/06-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "buy",
      "dur": 44,
-     "src": "audio/chrome-tides/07-salt-lines.mp3"
+     "src": "audio/chrome-tides/07-salt-lines.mp3",
+     "flac": "audio-flac/chrome-tides/07-salt-lines.flac"
     }
    ]
   },
@@ -1113,49 +1266,57 @@ window.MU_CATALOG = {
      "name": "Afterglow",
      "kind": "own",
      "dur": 42,
-     "src": "audio/afterhours-grid/01-afterglow.mp3"
+     "src": "audio/afterhours-grid/01-afterglow.mp3",
+     "flac": "audio-flac/afterhours-grid/01-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "stream",
      "dur": 47,
-     "src": "audio/afterhours-grid/02-drift.mp3"
+     "src": "audio/afterhours-grid/02-drift.mp3",
+     "flac": "audio-flac/afterhours-grid/02-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "buy",
      "dur": 31,
-     "src": "audio/afterhours-grid/03-coda.mp3"
+     "src": "audio/afterhours-grid/03-coda.mp3",
+     "flac": "audio-flac/afterhours-grid/03-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "own",
      "dur": 36,
-     "src": "audio/afterhours-grid/04-salt-lines.mp3"
+     "src": "audio/afterhours-grid/04-salt-lines.mp3",
+     "flac": "audio-flac/afterhours-grid/04-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "stream",
      "dur": 41,
-     "src": "audio/afterhours-grid/05-undertow.mp3"
+     "src": "audio/afterhours-grid/05-undertow.mp3",
+     "flac": "audio-flac/afterhours-grid/05-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "buy",
      "dur": 46,
-     "src": "audio/afterhours-grid/06-glasshouse.mp3"
+     "src": "audio/afterhours-grid/06-glasshouse.mp3",
+     "flac": "audio-flac/afterhours-grid/06-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 30,
-     "src": "audio/afterhours-grid/07-harbour-lights.mp3"
+     "src": "audio/afterhours-grid/07-harbour-lights.mp3",
+     "flac": "audio-flac/afterhours-grid/07-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "own",
      "dur": 35,
-     "src": "audio/afterhours-grid/08-paper-moons.mp3"
+     "src": "audio/afterhours-grid/08-paper-moons.mp3",
+     "flac": "audio-flac/afterhours-grid/08-paper-moons.flac"
     }
    ]
   },
@@ -1169,31 +1330,36 @@ window.MU_CATALOG = {
      "name": "Salt Lines",
      "kind": "stream",
      "dur": 28,
-     "src": "audio/velvet-corner/01-salt-lines.mp3"
+     "src": "audio/velvet-corner/01-salt-lines.mp3",
+     "flac": "audio-flac/velvet-corner/01-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "buy",
      "dur": 33,
-     "src": "audio/velvet-corner/02-undertow.mp3"
+     "src": "audio/velvet-corner/02-undertow.mp3",
+     "flac": "audio-flac/velvet-corner/02-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "own",
      "dur": 38,
-     "src": "audio/velvet-corner/03-glasshouse.mp3"
+     "src": "audio/velvet-corner/03-glasshouse.mp3",
+     "flac": "audio-flac/velvet-corner/03-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 43,
-     "src": "audio/velvet-corner/04-harbour-lights.mp3"
+     "src": "audio/velvet-corner/04-harbour-lights.mp3",
+     "flac": "audio-flac/velvet-corner/04-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "buy",
      "dur": 48,
-     "src": "audio/velvet-corner/05-paper-moons.mp3"
+     "src": "audio/velvet-corner/05-paper-moons.mp3",
+     "flac": "audio-flac/velvet-corner/05-paper-moons.flac"
     }
    ]
   },
@@ -1207,37 +1373,43 @@ window.MU_CATALOG = {
      "name": "Harbour Lights",
      "kind": "buy",
      "dur": 35,
-     "src": "audio/after-the-last-set/01-harbour-lights.mp3"
+     "src": "audio/after-the-last-set/01-harbour-lights.mp3",
+     "flac": "audio-flac/after-the-last-set/01-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "own",
      "dur": 40,
-     "src": "audio/after-the-last-set/02-paper-moons.mp3"
+     "src": "audio/after-the-last-set/02-paper-moons.mp3",
+     "flac": "audio-flac/after-the-last-set/02-paper-moons.flac"
     },
     {
      "name": "Slow Weather",
      "kind": "stream",
      "dur": 45,
-     "src": "audio/after-the-last-set/03-slow-weather.mp3"
+     "src": "audio/after-the-last-set/03-slow-weather.mp3",
+     "flac": "audio-flac/after-the-last-set/03-slow-weather.flac"
     },
     {
      "name": "Northbound",
      "kind": "buy",
      "dur": 29,
-     "src": "audio/after-the-last-set/04-northbound.mp3"
+     "src": "audio/after-the-last-set/04-northbound.mp3",
+     "flac": "audio-flac/after-the-last-set/04-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "stream",
      "dur": 34,
-     "src": "audio/after-the-last-set/05-tidewater.mp3"
+     "src": "audio/after-the-last-set/05-tidewater.mp3",
+     "flac": "audio-flac/after-the-last-set/05-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "own",
      "dur": 39,
-     "src": "audio/after-the-last-set/06-low-hum.mp3"
+     "src": "audio/after-the-last-set/06-low-hum.mp3",
+     "flac": "audio-flac/after-the-last-set/06-low-hum.flac"
     }
    ]
   },
@@ -1251,43 +1423,50 @@ window.MU_CATALOG = {
      "name": "Northbound",
      "kind": "own",
      "dur": 42,
-     "src": "audio/brass-weather/01-northbound.mp3"
+     "src": "audio/brass-weather/01-northbound.mp3",
+     "flac": "audio-flac/brass-weather/01-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "stream",
      "dur": 47,
-     "src": "audio/brass-weather/02-tidewater.mp3"
+     "src": "audio/brass-weather/02-tidewater.mp3",
+     "flac": "audio-flac/brass-weather/02-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "buy",
      "dur": 31,
-     "src": "audio/brass-weather/03-low-hum.mp3"
+     "src": "audio/brass-weather/03-low-hum.mp3",
+     "flac": "audio-flac/brass-weather/03-low-hum.flac"
     },
     {
      "name": "Afterglow",
      "kind": "stream",
      "dur": 36,
-     "src": "audio/brass-weather/04-afterglow.mp3"
+     "src": "audio/brass-weather/04-afterglow.mp3",
+     "flac": "audio-flac/brass-weather/04-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "own",
      "dur": 41,
-     "src": "audio/brass-weather/05-drift.mp3"
+     "src": "audio/brass-weather/05-drift.mp3",
+     "flac": "audio-flac/brass-weather/05-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "stream",
      "dur": 46,
-     "src": "audio/brass-weather/06-coda.mp3"
+     "src": "audio/brass-weather/06-coda.mp3",
+     "flac": "audio-flac/brass-weather/06-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "stream",
      "dur": 30,
-     "src": "audio/brass-weather/07-salt-lines.mp3"
+     "src": "audio/brass-weather/07-salt-lines.mp3",
+     "flac": "audio-flac/brass-weather/07-salt-lines.flac"
     }
    ]
   },
@@ -1301,49 +1480,57 @@ window.MU_CATALOG = {
      "name": "Afterglow",
      "kind": "stream",
      "dur": 28,
-     "src": "audio/signal-fires/01-afterglow.mp3"
+     "src": "audio/signal-fires/01-afterglow.mp3",
+     "flac": "audio-flac/signal-fires/01-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "buy",
      "dur": 33,
-     "src": "audio/signal-fires/02-drift.mp3"
+     "src": "audio/signal-fires/02-drift.mp3",
+     "flac": "audio-flac/signal-fires/02-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "stream",
      "dur": 38,
-     "src": "audio/signal-fires/03-coda.mp3"
+     "src": "audio/signal-fires/03-coda.mp3",
+     "flac": "audio-flac/signal-fires/03-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "own",
      "dur": 43,
-     "src": "audio/signal-fires/04-salt-lines.mp3"
+     "src": "audio/signal-fires/04-salt-lines.mp3",
+     "flac": "audio-flac/signal-fires/04-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "stream",
      "dur": 48,
-     "src": "audio/signal-fires/05-undertow.mp3"
+     "src": "audio/signal-fires/05-undertow.mp3",
+     "flac": "audio-flac/signal-fires/05-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "stream",
      "dur": 32,
-     "src": "audio/signal-fires/06-glasshouse.mp3"
+     "src": "audio/signal-fires/06-glasshouse.mp3",
+     "flac": "audio-flac/signal-fires/06-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "own",
      "dur": 37,
-     "src": "audio/signal-fires/07-harbour-lights.mp3"
+     "src": "audio/signal-fires/07-harbour-lights.mp3",
+     "flac": "audio-flac/signal-fires/07-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "stream",
      "dur": 42,
-     "src": "audio/signal-fires/08-paper-moons.mp3"
+     "src": "audio/signal-fires/08-paper-moons.mp3",
+     "flac": "audio-flac/signal-fires/08-paper-moons.flac"
     }
    ]
   },
@@ -1357,31 +1544,36 @@ window.MU_CATALOG = {
      "name": "Salt Lines",
      "kind": "buy",
      "dur": 35,
-     "src": "audio/coastline-collapse/01-salt-lines.mp3"
+     "src": "audio/coastline-collapse/01-salt-lines.mp3",
+     "flac": "audio-flac/coastline-collapse/01-salt-lines.flac"
     },
     {
      "name": "Undertow",
      "kind": "stream",
      "dur": 40,
-     "src": "audio/coastline-collapse/02-undertow.mp3"
+     "src": "audio/coastline-collapse/02-undertow.mp3",
+     "flac": "audio-flac/coastline-collapse/02-undertow.flac"
     },
     {
      "name": "Glasshouse",
      "kind": "own",
      "dur": 45,
-     "src": "audio/coastline-collapse/03-glasshouse.mp3"
+     "src": "audio/coastline-collapse/03-glasshouse.mp3",
+     "flac": "audio-flac/coastline-collapse/03-glasshouse.flac"
     },
     {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 29,
-     "src": "audio/coastline-collapse/04-harbour-lights.mp3"
+     "src": "audio/coastline-collapse/04-harbour-lights.mp3",
+     "flac": "audio-flac/coastline-collapse/04-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "stream",
      "dur": 34,
-     "src": "audio/coastline-collapse/05-paper-moons.mp3"
+     "src": "audio/coastline-collapse/05-paper-moons.mp3",
+     "flac": "audio-flac/coastline-collapse/05-paper-moons.flac"
     }
    ]
   },
@@ -1395,37 +1587,43 @@ window.MU_CATALOG = {
      "name": "Harbour Lights",
      "kind": "stream",
      "dur": 42,
-     "src": "audio/we-were-satellites/01-harbour-lights.mp3"
+     "src": "audio/we-were-satellites/01-harbour-lights.mp3",
+     "flac": "audio-flac/we-were-satellites/01-harbour-lights.flac"
     },
     {
      "name": "Paper Moons",
      "kind": "own",
      "dur": 47,
-     "src": "audio/we-were-satellites/02-paper-moons.mp3"
+     "src": "audio/we-were-satellites/02-paper-moons.mp3",
+     "flac": "audio-flac/we-were-satellites/02-paper-moons.flac"
     },
     {
      "name": "Slow Weather",
      "kind": "stream",
      "dur": 31,
-     "src": "audio/we-were-satellites/03-slow-weather.mp3"
+     "src": "audio/we-were-satellites/03-slow-weather.mp3",
+     "flac": "audio-flac/we-were-satellites/03-slow-weather.flac"
     },
     {
      "name": "Northbound",
      "kind": "stream",
      "dur": 36,
-     "src": "audio/we-were-satellites/04-northbound.mp3"
+     "src": "audio/we-were-satellites/04-northbound.mp3",
+     "flac": "audio-flac/we-were-satellites/04-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "own",
      "dur": 41,
-     "src": "audio/we-were-satellites/05-tidewater.mp3"
+     "src": "audio/we-were-satellites/05-tidewater.mp3",
+     "flac": "audio-flac/we-were-satellites/05-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "stream",
      "dur": 46,
-     "src": "audio/we-were-satellites/06-low-hum.mp3"
+     "src": "audio/we-were-satellites/06-low-hum.mp3",
+     "flac": "audio-flac/we-were-satellites/06-low-hum.flac"
     }
    ]
   },
@@ -1439,43 +1637,50 @@ window.MU_CATALOG = {
      "name": "Northbound",
      "kind": "own",
      "dur": 28,
-     "src": "audio/paper-sun/01-northbound.mp3"
+     "src": "audio/paper-sun/01-northbound.mp3",
+     "flac": "audio-flac/paper-sun/01-northbound.flac"
     },
     {
      "name": "Tidewater",
      "kind": "stream",
      "dur": 33,
-     "src": "audio/paper-sun/02-tidewater.mp3"
+     "src": "audio/paper-sun/02-tidewater.mp3",
+     "flac": "audio-flac/paper-sun/02-tidewater.flac"
     },
     {
      "name": "Low Hum",
      "kind": "stream",
      "dur": 38,
-     "src": "audio/paper-sun/03-low-hum.mp3"
+     "src": "audio/paper-sun/03-low-hum.mp3",
+     "flac": "audio-flac/paper-sun/03-low-hum.flac"
     },
     {
      "name": "Afterglow",
      "kind": "own",
      "dur": 43,
-     "src": "audio/paper-sun/04-afterglow.mp3"
+     "src": "audio/paper-sun/04-afterglow.mp3",
+     "flac": "audio-flac/paper-sun/04-afterglow.flac"
     },
     {
      "name": "Drift",
      "kind": "stream",
      "dur": 48,
-     "src": "audio/paper-sun/05-drift.mp3"
+     "src": "audio/paper-sun/05-drift.mp3",
+     "flac": "audio-flac/paper-sun/05-drift.flac"
     },
     {
      "name": "Coda",
      "kind": "buy",
      "dur": 32,
-     "src": "audio/paper-sun/06-coda.mp3"
+     "src": "audio/paper-sun/06-coda.mp3",
+     "flac": "audio-flac/paper-sun/06-coda.flac"
     },
     {
      "name": "Salt Lines",
      "kind": "own",
      "dur": 37,
-     "src": "audio/paper-sun/07-salt-lines.mp3"
+     "src": "audio/paper-sun/07-salt-lines.mp3",
+     "flac": "audio-flac/paper-sun/07-salt-lines.flac"
     }
    ]
   }

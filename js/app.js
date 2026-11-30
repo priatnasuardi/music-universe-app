@@ -217,14 +217,14 @@
       t.kind === 'own' ? 'Free · you own this' : t.kind === 'buy' ? 'Buy to play · not streamable' : `Costs ${fmt(t.dur)} of your time`;
     const play = $('[data-card-play]'), own = $('[data-card-own]');
     if (t.kind === 'buy') {
-      play.innerHTML = `<span>Buy · $${ALBUM.trackPrice}</span>`;
+      play.innerHTML = `<span>${inCart(i) ? 'In cart · View' : `Buy · $${ALBUM.trackPrice}`}</span>`;
       own.hidden = true;
     } else {
       play.innerHTML = '<svg class="icon solid"></svg><span></span>';
       setIcon(play.querySelector('svg'), 'play');
       play.querySelector('span').textContent = t.kind === 'own' ? 'Play' : 'Stream';
       own.hidden = t.kind === 'own';
-      own.textContent = `Own · $${ALBUM.trackPrice}`;
+      own.textContent = inCart(i) ? 'In cart · View' : `Own · $${ALBUM.trackPrice}`;
     }
   }
 
@@ -234,9 +234,11 @@
     playTrack(i);
     go('now-playing');
   });
-  $('[data-card-own]').addEventListener('click', () => { location.href = 'owned.html'; });
-  $('[data-own-all]').addEventListener('click', e => {
-    location.href = 'owned.html';
+  $('[data-card-own]').addEventListener('click', () => ownTrack(state.selected));
+  $('[data-own-all]').addEventListener('click', () => {
+    if (MUCart.hasAlbum(ALBUM.title)) { location.href = 'cart.html'; return; }
+    const r = MUCart.add({ type: 'album', album: ALBUM.title });
+    toast(r.msg);
   });
 
   /* ======================================================================
@@ -300,7 +302,7 @@
     $('[data-np-tag]').textContent = t.kind === 'own' ? 'Owned · free' : `Streaming · −${fmt(t.dur)}`;
     const own = $('[data-np-own]');
     own.disabled = t.kind === 'own';
-    own.textContent = t.kind === 'own' ? 'Owned' : `Own · $${ALBUM.trackPrice}`;
+    own.textContent = t.kind === 'own' ? 'Owned' : inCart(state.now) ? 'In cart · View' : `Own · $${ALBUM.trackPrice}`;
     upcoming().forEach((i, k) => {
       const { b, l } = np.next[k];
       b.className = 'track ' + T[i].kind;
@@ -313,9 +315,10 @@
   /* ---------------- Playback ---------------- */
   const audio = new Audio();
   audio.preload = 'auto';
+  MUOffline.attach(audio);
   let loaded = -1;
   function syncAudio() {
-    if (loaded !== state.now) { audio.src = T[state.now].src; loaded = state.now; }
+    if (loaded !== state.now) { audio.src = MUOffline.srcFor(T[state.now]); loaded = state.now; }
     if (state.playing) {
       audio.play().catch(() => { state.playing = false; renderPlay(); });
     } else {
@@ -346,16 +349,25 @@
     }
     playTrack(i);
   }
-  function buy(i) {
-    T[i].kind = 'own';
-    toast(`${T[i].name} owned — plays free forever`);
-    renderAll();
+  /* ---------- cart (js/cart.js) — buying happens at checkout on cart.html ---------- */
+  const inCart = i => MUCart.hasTrack(ALBUM.title, T[i].name);
+  function ownTrack(i) {
+    if (inCart(i)) { location.href = 'cart.html'; return; }
+    toast(MUCart.add({ type: 'track', album: ALBUM.title, track: T[i].name }).msg);
   }
+  const buy = ownTrack;
+  function renderCart() {
+    $$('[data-cart-count]').forEach(n => n.textContent = MUCart.count() || '');
+    const all = $('[data-own-all]'), price = MUCart.albumPrice(ALBUM.title);
+    all.hidden = !price;
+    all.textContent = MUCart.hasAlbum(ALBUM.title) ? 'Album in cart' : `Own all $${price.toFixed(2)}`;
+  }
+  MUCart.onChange(() => renderAll());
 
   $$('[data-toggle-play]').forEach(b => b.addEventListener('click', () => { state.playing = !state.playing; renderPlay(); syncAudio(); }));
   $('[data-next]').addEventListener('click', () => step(1));
   $('[data-prev]').addEventListener('click', () => audio.currentTime > 3 ? (audio.currentTime = 0) : step(-1));
-  $('[data-np-own]').addEventListener('click', () => { location.href = 'owned.html'; });
+  $('[data-np-own]').addEventListener('click', () => ownTrack(state.now));
   $('[data-more]').addEventListener('click', () => toast('More options coming soon'));
   for (const k of ['shuffle', 'repeat']) {
     $(`[data-${k}]`).addEventListener('click', e => {
@@ -391,14 +403,14 @@
     if (miniTitle) miniTitle.setAttribute('href', libraryUrl);
     $$('[data-now-title]').forEach(n => n.textContent = t.name);
     const sub = $('[data-mini-sub]');
-    sub.textContent = `${fmt(state.pos)} / ${fmt(t.dur)} · ${t.kind === 'own' ? 'Owned' : 'Streaming'}`;
+    sub.textContent = `${fmt(state.pos)} / ${fmt(t.dur)} · ${t.kind === 'own' ? 'Owned · FLAC' : 'Streaming'}`;
     sub.classList.toggle('muted', t.kind === 'own');
     ex.nowLabel.querySelector('b').textContent = t.name;
     ex.nowLabel.querySelector('.mono').textContent = t.kind === 'own' ? 'FREE' : `−${fmt(t.dur)}`;
     $('[data-album-meta]').textContent = `${ALBUM.artist} · ${T.length} tracks · own ${T.filter(x => x.kind === 'own').length}`;
   }
 
-  function renderAll() { renderCard(); renderNow(); renderPlay(); renderQuota(); renderMini(); }
+  function renderAll() { renderCard(); renderNow(); renderPlay(); renderQuota(); renderMini(); renderCart(); }
 
   // Streaming quota is charged per second of actual audio playback
   setInterval(() => {

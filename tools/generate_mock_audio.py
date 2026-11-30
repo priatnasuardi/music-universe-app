@@ -2,10 +2,11 @@
 """Generate mock audio for every track in the Music Universe catalogue.
 
 Writes:
-  audio/<album-slug>/<NN>-<track-slug>.mp3   (MP3, mono, 48 kbps)
+  audio/<album-slug>/<NN>-<track-slug>.mp3        (MP3, mono, 48 kbps — streaming)
+  audio-flac/<album-slug>/<NN>-<track-slug>.flac  (FLAC, mono, 16-bit 44.1 kHz — owned/offline, not in git)
   js/catalog.js                              (single source of truth for albums + tracks)
 
-Requires numpy and lameenc (`python3 -m pip install --user numpy lameenc`). Run from anywhere:
+Requires numpy, lameenc and soundfile (`python3 -m pip install --user numpy lameenc soundfile`). Run from anywhere:
   python3 tools/generate_mock_audio.py
 """
 import json
@@ -15,9 +16,11 @@ from pathlib import Path
 
 import lameenc
 import numpy as np
+import soundfile as sf
 
 ROOT = Path(__file__).resolve().parent.parent
 SR = 22050
+FLAC_SR = 44100
 
 ART = ['eLH1L.jpeg', 'KMwz0.jpeg', 'd7qH58.jpeg', 'Lcviu.jpeg', 'SdI2o.jpeg', 'iafAj.jpeg']
 GENRES = ['Ambient', 'Indie Folk', 'Electronic', 'Jazz', 'Post-Rock']
@@ -80,19 +83,19 @@ def note(freq, t, harmonics=(1.0, .35, .15)):
     return sum(a * np.sin(2 * np.pi * freq * (h + 1) * t) for h, a in enumerate(harmonics))
 
 
-def synth(album_i, track_i, genre, seconds):
+def synth(album_i, track_i, genre, seconds, sr=SR):
     rng = np.random.default_rng(album_i * 100 + track_i)
     bpm, chord = STYLE[genre]
     beat = 60 / bpm
     root = 110 * 2 ** (((album_i * 5 + track_i * 2) % 12) / 12)
-    n = int(seconds * SR)
-    t = np.arange(n) / SR
+    n = int(seconds * sr)
+    t = np.arange(n) / sr
     out = np.zeros(n)
 
     bar = beat * 4
     for b in range(int(np.ceil(seconds / bar))):
-        start = int(b * bar * SR)
-        end = min(n, int((b + 1) * bar * SR))
+        start = int(b * bar * sr)
+        end = min(n, int((b + 1) * bar * sr))
         if start >= n:
             break
         seg = t[start:end] - t[start]
@@ -105,26 +108,26 @@ def synth(album_i, track_i, genre, seconds):
         # arpeggio / melody: one pluck per 8th note
         step = beat / 2
         for s in range(8):
-            ps = start + int(s * step * SR)
+            ps = start + int(s * step * sr)
             if ps >= end:
                 break
             if genre == 0 and s % 2:
                 continue
             iv = chord[(s + rng.integers(0, 2)) % len(chord)] + 12
-            pe = min(n, ps + int(step * 1.6 * SR))
+            pe = min(n, ps + int(step * 1.6 * sr))
             st = t[ps:pe] - t[ps]
             out[ps:pe] += note(base * 2 ** (iv / 12), st, (1, .4, .1)) * np.exp(-st * 6) * .16
 
         if genre in (2, 4):
             for s in range(4):
-                ks = start + int(s * beat * SR)
+                ks = start + int(s * beat * sr)
                 if ks >= end:
                     break
-                ke = min(n, ks + int(.25 * SR))
+                ke = min(n, ks + int(.25 * sr))
                 kt = t[ks:ke] - t[ks]
                 out[ks:ke] += np.sin(2 * np.pi * (50 + 90 * np.exp(-kt * 30)) * kt) * np.exp(-kt * 14) * .5
 
-    fade = int(1.5 * SR)
+    fade = int(1.5 * sr)
     out[:fade] *= np.linspace(0, 1, fade)
     out[-fade:] *= np.linspace(1, 0, fade)
     out /= max(1e-9, np.abs(out).max()) / .85
@@ -141,21 +144,25 @@ def encode_mp3(samples):
 
 
 def main():
-    audio_dir = ROOT / 'audio'
-    if audio_dir.exists():
-        shutil.rmtree(audio_dir)
+    audio_dir, flac_dir = ROOT / 'audio', ROOT / 'audio-flac'
+    for d in (audio_dir, flac_dir):
+        if d.exists():
+            shutil.rmtree(d)
     catalog = []
     for i, (title, artist, genre, art) in enumerate(ALBUMS):
         count = 10 if i == 0 else 5 + i % 4
         tracks = []
         album_dir = audio_dir / slug(title)
         album_dir.mkdir(parents=True)
+        (flac_dir / slug(title)).mkdir(parents=True)
         for k in range(count):
             name = NAMES[k] if i == 0 else NAMES[(k + i * 3) % len(NAMES)]
             dur = 28 + (i * 7 + k * 5) % 21
             rel = f'audio/{slug(title)}/{k + 1:02d}-{slug(name)}.mp3'
             (ROOT / rel).write_bytes(encode_mp3(synth(i, k, genre, dur)))
-            tracks.append({'name': name, 'kind': KINDS[(k + i) % len(KINDS)], 'dur': dur, 'src': rel})
+            flac = f'audio-flac/{slug(title)}/{k + 1:02d}-{slug(name)}.flac'
+            sf.write(ROOT / flac, synth(i, k, genre, dur, FLAC_SR), FLAC_SR, format='FLAC', subtype='PCM_16')
+            tracks.append({'name': name, 'kind': KINDS[(k + i) % len(KINDS)], 'dur': dur, 'src': rel, 'flac': flac})
         catalog.append({
             'title': title, 'artist': artist,
             'genre': GENRES[genre] if genre >= 0 else 'Album of the month',

@@ -59,6 +59,11 @@ svg.icon.solid { fill: currentColor; }
   border-radius: var(--radius-pill); background: #FFFFFF0F; border: 1px solid var(--border); color: var(--text);
 }
 .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.hdr-r { display: flex; align-items: center; gap: 8px; }
+.cart-pill { gap: 6px; padding: 7px 10px; text-decoration: none; }
+.cart-pill svg { width: 16px; height: 16px; }
+.cart-pill b { font: 600 12px/1 var(--font-mono, monospace); color: var(--accent); }
+.cart-pill b:empty { display: none; }
 .outline-pill { padding: 7px 11px; border-radius: var(--radius-pill); border: 1px solid #FFFFFF33; color: var(--text); }
 
 /* ---------- Scene / stage (orbit artwork drawn in design coordinates, scaled to fit) ---------- */
