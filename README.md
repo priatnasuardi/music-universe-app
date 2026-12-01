@@ -5,7 +5,7 @@ Code for the **Music Universe.pen** design. It's plain HTML, CSS and JavaScript,
 | File | What it is |
 | --- | --- |
 | `index.html` | The app: **Explore**, **Album Orbit** and **Now Playing** screens (`#/explore`, `#/album-orbit`, `#/now-playing`) |
-| `universe.html` | The live 3D universe prototype (genre galaxies orbiting the album of the month; each galaxy's best-selling album is its sun, with the genre's other albums orbiting it; the **Popular** chip re-arranges every song into rings by play count, most played in the centre, least played on the linked outer rings) |
+| `universe.html` | The live 3D universe prototype (genre galaxies orbiting the album of the month; each galaxy's best-selling album is its sun, with the genre's other albums orbiting it; the **Popular** chip re-arranges every song by play count: most played in the centre, each genre stretched out as its own arm where a song's distance grows as its (mock) plays drop, play counts shown on every song, and colour-coded lines link each song to the nearest more-played song of the same genre) |
 | `css/app.css` | Styles. Design tokens (colors, fonts, radii) are CSS variables at the top |
 | `js/data.js` | Album, tracks and artwork. Edit this to change the content |
 | `js/app.js` | Screens, orbit animation, playback and streaming-time logic |
